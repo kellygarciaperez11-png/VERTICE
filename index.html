@@ -820,12 +820,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </main>
 
   <!-- Modal de Vista Rápida -->
-  <div id="quick-view-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-on-surface/50">
-    <div class="bg-surface-container-lowest border border-outline-variant rounded-lg max-w-4xl w-full max-h-[921px] overflow-y-auto p-gutter-lg relative" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
-      <button type="button" onclick="closeQuickView()" aria-label="Cerrar vista rápida" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">
-        <span class="material-symbols-outlined text-title-md">close</span>
-      </button>
-
+  <div id="quick-view-modal" hidden onclick="if(event.target===this)closeQuickView()" class="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 pt-4 pb-4 sm:p-gutter-md bg-on-surface/55 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true">
+    <div style="max-height: 82vh; max-height: 82dvh;" class="bg-surface-container-lowest border border-outline-variant rounded-xl max-w-4xl w-full flex flex-col overflow-hidden shadow-2xl my-auto">
+      <div class="shrink-0 flex items-center justify-between gap-3 px-4 py-2.5 sm:px-gutter-lg sm:py-3 border-b border-outline-variant bg-surface-container-lowest">
+        <span class="font-label text-label-md font-semibold text-on-surface-variant uppercase tracking-wider">Vista rápida de pieza</span>
+        <button type="button" onclick="closeQuickView()" aria-label="Cerrar vista rápida" class="shrink-0 inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-primary text-on-primary hover:bg-primary-container active:scale-95 transition-all shadow-sm">
+          <span class="font-label text-label-md font-semibold">Cerrar</span>
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+      <div style="min-height: 0;" class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-gutter-lg">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
         <!-- Columna izquierda: Visor con zoom + miniaturas + única línea de stock/envío -->
         <div class="md:col-span-6 flex flex-col gap-gutter-sm">
@@ -942,22 +946,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div id="qv-cross-sell" class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-3 transition-opacity duration-300"></div>
       </div>
+      </div>
     </div>
   </div>
 
   <!-- Cajón Lateral del Carrito (Por etapas · Limpio) -->
-  <div id="cart-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-on-surface/50 flex justify-end">
-    <aside class="w-full max-w-lg bg-surface-container-lowest border-l border-outline-variant h-full overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+  <div id="cart-drawer-backdrop" hidden onclick="if(event.target===this)closeCartDrawer()" class="fixed inset-0 z-50 bg-on-surface/50 flex justify-end">
+    <aside class="w-full max-w-lg bg-surface-container-lowest border-l border-outline-variant h-full overflow-y-auto px-4 pb-6 pt-0 sm:px-gutter-lg flex flex-col gap-gutter-md overscroll-contain">
       <!-- Header -->
-      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
-        <div class="flex flex-col gap-0.5">
+      <div class="sticky top-0 z-10 bg-surface-container-lowest pt-4 pb-gutter-sm flex items-center justify-between gap-3 border-b border-outline-variant">
+        <div class="flex flex-col gap-0.5 min-w-0">
           <h2 class="font-headline text-headline-md text-on-surface flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block" aria-hidden="true"></span>
-            <span>Tu Selección · Bogotá</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block shrink-0" aria-hidden="true"></span>
+            <span class="truncate">Tu Selección · Bogotá</span>
           </h2>
           <p class="font-body text-body-sm text-on-surface-variant">Envío $0 y caja incluida · Entrega 24h</p>
         </div>
-        <button type="button" onclick="closeCartDrawer()" aria-label="Cerrar carrito" class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">
+        <button type="button" onclick="closeCartDrawer()" aria-label="Cerrar carrito" class="shrink-0 inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-primary text-on-primary hover:bg-primary-container active:scale-95 transition-all shadow-sm">
+          <span class="font-label text-label-md font-semibold">Cerrar</span>
           <span class="material-symbols-outlined text-title-md">close</span>
         </button>
       </div>
@@ -1251,11 +1257,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Ventana Emergente: Guía Rápida de Compra -->
-  <div id="quick-guide-modal" hidden onclick="if(event.target===this)closeQuickGuide()" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-gutter-md bg-on-surface/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="quick-guide-title">
-    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl max-w-xl w-full max-h-[870px] sm:max-h-[921px] flex flex-col overflow-hidden shadow-2xl" data-stitch-vh="max-h-[870px]===max-h-[85dvh]|||sm:max-h-[921px]===sm:max-h-[90vh]">
+  <div id="quick-guide-modal" hidden onclick="if(event.target===this)closeQuickGuide()" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center p-3 pt-4 pb-4 sm:p-gutter-md bg-on-surface/60 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="quick-guide-title">
+    <div style="max-height: 80vh; max-height: 80dvh;" class="bg-surface-container-lowest border border-outline-variant rounded-xl max-w-xl w-full flex flex-col overflow-hidden shadow-2xl my-auto">
       <!-- Cabecera fija siempre visible en celular -->
-      <div class="flex items-start justify-between gap-3 px-4 py-3.5 sm:px-gutter-xl sm:pt-gutter-lg sm:pb-3 border-b border-outline-variant bg-surface-container-lowest shrink-0">
-        <div class="flex flex-col gap-1 min-w-0">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 sm:px-gutter-xl sm:pt-gutter-lg sm:pb-3 border-b border-outline-variant bg-surface-container-lowest shrink-0">
+        <div class="flex flex-col gap-0.5 min-w-0">
           <span class="inline-flex items-center gap-1 self-start px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm uppercase tracking-wider">
             <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
             Guía rápida · Bogotá 24h
@@ -1264,14 +1270,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Cómo comprar en 4 pasos simples
           </h2>
         </div>
-        <button type="button" onclick="closeQuickGuide()" aria-label="Cerrar guía rápida" class="shrink-0 inline-flex items-center gap-1 min-h-[44px] px-3 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container active:scale-95 transition-all">
-          <span class="font-label text-label-md font-semibold sm:hidden">Cerrar</span>
+        <button type="button" onclick="closeQuickGuide()" aria-label="Cerrar guía rápida" class="shrink-0 inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full bg-primary text-on-primary hover:bg-primary-container active:scale-95 transition-all shadow-sm">
+          <span class="font-label text-label-md font-semibold">Cerrar</span>
           <span class="material-symbols-outlined text-title-md">close</span>
         </button>
       </div>
 
       <!-- Cuerpo desplazable -->
-      <div class="flex-1 overflow-y-auto px-4 py-3.5 sm:px-gutter-xl sm:py-gutter-md flex flex-col gap-gutter-md overscroll-contain">
+      <div style="min-height: 0;" class="flex-1 min-h-0 overflow-y-auto px-4 py-3.5 sm:px-gutter-xl sm:py-gutter-md flex flex-col gap-gutter-md overscroll-contain">
         <p class="font-body text-body-sm text-on-surface-variant">
           Sin complicaciones ni letras pequeñas. Confirmamos stock real antes de cualquier pago.
         </p>
