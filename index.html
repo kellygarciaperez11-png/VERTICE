@@ -9239,7 +9239,7 @@ function confirmWhatsAppOrder() {
     trackVerticeEvent('whatsapp', { total, mode, localidad: loc, items: totalQty });
   }
   const CLOUD_SYNC_KEY = 'vertice_cloud_sync_url_v1';
-  const DEFAULT_CLOUD_SYNC_URL = '';
+  const DEFAULT_CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbyu6zIhL1T4Ed0txFX2OOLlwLlokc6HS3kGMD5VS2h5iavizGK9TkDJ7qiI-VprSV4/exec';
   function getActiveCloudSyncUrl() {
     try {
       const qs = new URLSearchParams(window.location.search);
