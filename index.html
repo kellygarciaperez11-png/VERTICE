@@ -8882,12 +8882,91 @@ function copyCartImagesOnly(btn) {
   }).catch(() => {});
 }
 
+function recordQuickWhatsAppOrder({ subtotal, discountAmount, total, totalQty }) {
+  const CLOUD_SYNC_KEY = 'vertice_cloud_sync_url_v1';
+  const DEFAULT_CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbyu6zIhL1T4Ed0txFX2OOLlwLlokc6HS3kGMD5VS2h5iavizGK9TkDJ7qiI-VprSV4/exec';
+  let syncUrl = DEFAULT_CLOUD_SYNC_URL;
+  try {
+    const qs = new URLSearchParams(window.location.search);
+    const fromUrl = (qs.get('sync') || '').trim();
+    if (fromUrl && /^https:\/\/script\.google\.com\/macros\/s\//i.test(fromUrl)) {
+      localStorage.setItem(CLOUD_SYNC_KEY, fromUrl);
+      syncUrl = fromUrl;
+    } else {
+      syncUrl = (localStorage.getItem(CLOUD_SYNC_KEY) || '').trim() || DEFAULT_CLOUD_SYNC_URL;
+    }
+  } catch (e) {}
+
+  if (typeof trackVerticeEvent === 'function') {
+    trackVerticeEvent('whatsapp', { total, mode: '100', localidad: 'Por confirmar', items: totalQty });
+  }
+
+  let newOrderObj = null;
+  try {
+    const rawOrders = localStorage.getItem('vertice_orders_v1');
+    const orders = rawOrders ? JSON.parse(rawOrders) : [];
+    const discountRatio = subtotal > 0 && discountAmount > 0 ? discountAmount / subtotal : 0;
+    const nowTs = Date.now();
+    newOrderObj = {
+      id: 'VRT-' + String(nowTs).slice(-4),
+      ts: nowTs,
+      updatedAt: nowTs,
+      source: 'web',
+      customer: 'Consulta rápida WhatsApp',
+      phone: 'Por confirmar en WhatsApp',
+      city: 'Bogotá',
+      localidad: 'Por confirmar',
+      barrio: 'Por confirmar',
+      address: 'Por definir por WhatsApp',
+      building: 'N/A',
+      notes: 'Inició desde Confirmar disponibilidad en el carrito',
+      items: state.cart.map(i => { const p = CATALOG.find(x => x.id === i.id); return p ? `${i.qty}x ${p.name} (${p.ref})` : ''; }).filter(Boolean).join(', '),
+      itemImages: state.cart.map(i => { const p = CATALOG.find(x => x.id === i.id); return p ? getProductShareImageUrl(p) : ''; }).filter(Boolean),
+      itemDetails: state.cart.map(i => {
+        const p = CATALOG.find(x => x.id === i.id);
+        if (!p) return null;
+        const salePrice = discountRatio > 0 ? Math.round(p.price * (1 - discountRatio)) : p.price;
+        return {
+          name: p.name,
+          ref: p.ref,
+          qty: i.qty,
+          originalPrice: p.price,
+          salePrice,
+          hasDiscount: discountRatio > 0,
+          image: getProductShareImageUrl(p) || ''
+        };
+      }).filter(Boolean),
+      total,
+      mode: '100',
+      method: 'Por definir en WhatsApp',
+      upfront: total,
+      cod: 0,
+      stage: 1
+    };
+    orders.unshift(newOrderObj);
+    localStorage.setItem('vertice_orders_v1', JSON.stringify(orders.slice(0, 100)));
+  } catch (e) {}
+
+  try {
+    if (syncUrl && newOrderObj) {
+      fetch(syncUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'upsertOrder', order: newOrderObj })
+      }).catch(() => {});
+    }
+  } catch (e) {}
+}
+
 function confirmWhatsAppAvailability() {
   if (state.cart.length === 0) {
     alert('Agrega al menos una pieza al carrito para confirmar disponibilidad por WhatsApp.');
     return;
   }
   const { totalQty, subtotal, discountAmount, total } = getCartTotals();
+  recordQuickWhatsAppOrder({ subtotal, discountAmount, total, totalQty });
   const lines = state.cart.map(i => {
     const p = CATALOG.find(x => x.id === i.id);
     if (!p) return '';
