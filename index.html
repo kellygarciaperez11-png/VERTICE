@@ -3791,7 +3791,8 @@ const CSV_CATALOG = [
     "brand": "Tous",
     "brandRaw": "Tous",
     "line": "Réplica AAA",
-    "price": 71900,
+    "price": 77900,
+    "comparePrice": 84900,
     "gender": "Mujer",
     "color": "Dorado / Rosa",
     "colorRaw": "Rosado / Oro rosa / Perla",
@@ -7120,7 +7121,8 @@ const SALE_COMPARE_PRICES = {
   "REF. RB-IC-OPT": 32900,
   "REF. OM-04": 87900,
   "REF. OM-05": 87900,
-  "REF. OM-06": 87900
+  "REF. OM-06": 87900,
+  "REF. TS-02": 84900
 };
 
 function buildProduct(item, idx) {
@@ -7226,7 +7228,9 @@ function buildProduct(item, idx) {
 
   const rawCompare = SALE_COMPARE_PRICES[item.ref] || null;
   let comparePrice = null;
-  if (rawCompare) {
+  if (item.comparePrice && Number(item.comparePrice) > item.price) {
+    comparePrice = Number(item.comparePrice);
+  } else if (rawCompare) {
     const mKey = getModelGroupKey(item);
     let h = 2166136261;
     for (let i = 0; i < mKey.length; i++) {
@@ -9514,6 +9518,12 @@ renderCart();
         openQuickView(match.id);
         return;
       }
+    }
+    const catParam = (params.get('cat') || params.get('categoria') || '').trim().toLowerCase();
+    if (catParam === 'gafas' || catParam === 'relojes' || catParam === 'todos') {
+      const normalizedCat = catParam === 'gafas' ? 'Gafas' : catParam === 'relojes' ? 'Relojes' : 'Todos';
+      quickFilterCategory(normalizedCat, true);
+      return;
     }
     if (!sessionStorage.getItem('vertice_guide_seen_session_v1')) {
       openQuickGuide();
