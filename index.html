@@ -1042,6 +1042,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="step1-discount-label" class="font-body text-body-sm font-medium">Descuento por cantidad</span>
             <span id="step1-discount" class="font-mono text-mono-sm font-semibold tabular-nums">-$0 COP</span>
           </div>
+          <div id="step1-luxury-row" hidden class="flex items-baseline justify-between text-tertiary">
+            <span id="step1-luxury-label" class="font-body text-body-sm font-medium">Caja de Lujo (réplicas)</span>
+            <span id="step1-luxury" class="font-mono text-mono-sm font-semibold tabular-nums">+$0 COP</span>
+          </div>
           <div class="flex items-baseline justify-between">
             <span class="font-body text-body-md text-on-surface-variant">Total estimado (caja y envío $0)</span>
             <span id="step1-total" class="font-headline text-title-lg text-on-surface tabular-nums font-semibold">$0 COP</span>
@@ -1213,6 +1217,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="summary-discount-row" hidden class="flex justify-between font-body text-body-sm text-primary font-medium">
             <span id="summary-discount-label">Descuento por cantidad</span>
             <span id="summary-discount" class="tabular-nums">-$0 COP</span>
+          </div>
+          <div id="summary-luxury-row" hidden class="flex justify-between font-body text-body-sm text-tertiary font-medium">
+            <span id="summary-luxury-label">Caja de Lujo (réplicas)</span>
+            <span id="summary-luxury" class="tabular-nums">+$0 COP</span>
           </div>
           <div class="flex justify-between font-body text-body-sm text-on-surface-variant">
             <span>Total (caja y domicilio $0 · 1–2 días hábiles)</span>
@@ -7239,27 +7247,50 @@ function buildProduct(item, idx) {
   const images = views.map(v => v.src);
   const imageLabels = views.map(v => v.lbl);
 
+  let saleOverrides = {};
+  let pricingOverrides = {};
+  try {
+    const rawOv = localStorage.getItem('vertice_sale_overrides_v1');
+    if (rawOv) saleOverrides = JSON.parse(rawOv) || {};
+  } catch (e) {}
+  try {
+    const rawPr = localStorage.getItem('vertice_pricing_overrides_v1');
+    if (rawPr) pricingOverrides = JSON.parse(rawPr) || {};
+  } catch (e) {}
+  const normRefKey = String(item.ref || '').replace(/^REF\.\s*/i, '').trim().toUpperCase();
+  const normRefNoDash = normRefKey.replace(/[^A-Z0-9]/g, '');
+  const priceOv = pricingOverrides[normRefNoDash] || pricingOverrides[normRefKey] || null;
+  const effectivePrice = (priceOv && Number(priceOv.manualPrice) > 0) ? Number(priceOv.manualPrice) : Number(item.price);
+  const saleOv = saleOverrides[normRefNoDash] || saleOverrides[normRefKey] || null;
   const rawCompare = SALE_COMPARE_PRICES[item.ref] || null;
+  const isSaleActive = saleOv ? Boolean(saleOv.isSale) : Boolean(rawCompare);
+
   let comparePrice = null;
-  if (item.comparePrice && Number(item.comparePrice) > item.price) {
-    comparePrice = Number(item.comparePrice);
-  } else if (rawCompare) {
-    const mKey = getModelGroupKey(item);
-    let h = 2166136261;
-    for (let i = 0; i < mKey.length; i++) {
-      h ^= mKey.charCodeAt(i);
-      h = Math.imul(h, 16777619);
+  if (isSaleActive) {
+    if (saleOv && Number(saleOv.inflatePct) > 0) {
+      const pct = Number(saleOv.inflatePct) / 100;
+      comparePrice = Math.round((effectivePrice * (1 + pct) - 900) / 1000) * 1000 + 900;
+    } else if (item.comparePrice && Number(item.comparePrice) > effectivePrice) {
+      comparePrice = Number(item.comparePrice);
+    } else {
+      const mKey = getModelGroupKey(item);
+      let h = 2166136261;
+      for (let i = 0; i < mKey.length; i++) {
+        h ^= mKey.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const pct = ((h >>> 0) % 2 === 0) ? 0.15 : 0.20;
+      comparePrice = Math.round((effectivePrice * (1 + pct) - 900) / 1000) * 1000 + 900;
     }
-    const pct = ((h >>> 0) % 2 === 0) ? 0.15 : 0.20;
-    comparePrice = Math.round((item.price * (1 + pct) - 900) / 1000) * 1000 + 900;
   }
 
   return {
     id: idx + 1,
     slug: item.ref.replace(/[^A-Z0-9-]/gi, ''),
     ...item,
+    price: effectivePrice,
     comparePrice,
-    isSale: Boolean(rawCompare),
+    isSale: isSaleActive,
     hasRealPhotos: Boolean(real && real.length),
     hasBespokeModel: Boolean(BESPOKE_MODEL_PHOTOS[item.ref]),
     images,
@@ -8455,11 +8486,19 @@ function addToCart(id) {
   if (!p) return;
   const existing = state.cart.find(item => item.id === id);
   if (existing) existing.qty += 1;
-  else state.cart.push({ id: p.id, qty: 1 });
+  else state.cart.push({ id: p.id, qty: 1, luxuryBox: false });
   if (typeof trackVerticeEvent === 'function') trackVerticeEvent('carts', { ref: p.ref });
   saveCart();
   renderCart();
   openCartDrawer();
+}
+
+function toggleLuxuryBox(id) {
+  const item = state.cart.find(x => x.id === id);
+  if (!item) return;
+  item.luxuryBox = !item.luxuryBox;
+  saveCart();
+  renderCart();
 }
 
 function updateQty(id, delta) {
@@ -8564,22 +8603,35 @@ function renderCart() {
     list.innerHTML = state.cart.map(item => {
       const p = CATALOG.find(x => x.id === item.id);
       if (!p) return '';
+      const isReplicaWatch = p.category === 'Relojes' && p.line === 'Réplica AAA';
+      const luxChecked = Boolean(item.luxuryBox);
       return `
-        <div class="border border-outline-variant rounded-md p-gutter-sm flex items-center gap-gutter-sm bg-surface-container-lowest">
-          <img src="${p.images[0]}" alt="${p.name}" class="w-16 h-16 object-cover rounded border border-outline-variant shrink-0">
-          <div class="min-w-0 flex-1">
-            <span class="font-mono text-mono-sm text-on-surface-variant block">${p.ref}</span>
-            <p class="font-body text-body-sm font-medium text-on-surface truncate">${p.name}</p>
-            <div class="flex items-baseline gap-1.5">
-              ${p.comparePrice ? `<span class="font-mono text-[11px] text-on-surface-variant line-through tabular-nums">${formatCOP(p.comparePrice)}</span>` : ''}
-              <span class="font-body text-body-sm font-semibold text-secondary tabular-nums">${formatCOP(p.price)}</span>
+        <div class="border border-outline-variant rounded-md p-gutter-sm bg-surface-container-lowest space-y-2">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="${p.images[0]}" alt="${p.name}" class="w-16 h-16 object-cover rounded border border-outline-variant shrink-0">
+            <div class="min-w-0 flex-1">
+              <span class="font-mono text-mono-sm text-on-surface-variant block">${p.ref}</span>
+              <p class="font-body text-body-sm font-medium text-on-surface truncate">${p.name}</p>
+              <div class="flex items-baseline gap-1.5">
+                ${p.comparePrice ? `<span class="font-mono text-[11px] text-on-surface-variant line-through tabular-nums">${formatCOP(p.comparePrice)}</span>` : ''}
+                <span class="font-body text-body-sm font-semibold text-secondary tabular-nums">${formatCOP(p.price)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="updateQty(${p.id}, -1)" class="w-7 h-7 rounded border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">-</button>
+              <span class="w-6 text-center font-mono text-mono-sm tabular-nums">${item.qty}</span>
+              <button type="button" onclick="updateQty(${p.id}, 1)" class="w-7 h-7 rounded border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">+</button>
             </div>
           </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="updateQty(${p.id}, -1)" class="w-7 h-7 rounded border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">-</button>
-            <span class="w-6 text-center font-mono text-mono-sm tabular-nums">${item.qty}</span>
-            <button type="button" onclick="updateQty(${p.id}, 1)" class="w-7 h-7 rounded border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">+</button>
-          </div>
+          ${isReplicaWatch ? `
+            <label class="flex items-start gap-2 p-2 rounded border ${luxChecked ? 'border-tertiary bg-tertiary-container/30' : 'border-outline-variant/80 bg-surface-container-low'} cursor-pointer transition-colors">
+              <input type="checkbox" ${luxChecked ? 'checked' : ''} onchange="toggleLuxuryBox(${p.id})" class="mt-0.5 rounded border-outline-variant text-tertiary focus:ring-tertiary" />
+              <span class="text-[11px] leading-snug text-on-surface">
+                <strong class="font-semibold text-tertiary">Agregar Caja de Lujo (+$10.000 c/u)</strong>
+                <span class="block text-on-surface-variant">Cambia la caja básica incluida por estuche de lujo ($15.000) pagando solo $10.000 adicionales.</span>
+              </span>
+            </label>
+          ` : ''}
         </div>
       `;
     }).join('');
@@ -8707,15 +8759,21 @@ function getCartTotals() {
     const p = CATALOG.find(x => x.id === item.id);
     return s + (p ? p.price * item.qty : 0);
   }, 0);
+  const luxuryBoxCount = state.cart.reduce((s, i) => {
+    const p = CATALOG.find(x => x.id === i.id);
+    if (p && i.luxuryBox && p.category === 'Relojes' && p.line === 'Réplica AAA') return s + i.qty;
+    return s;
+  }, 0);
+  const luxuryBoxTotal = luxuryBoxCount * 10000;
   const discountRate = getVolumeDiscountRate(totalQty);
   const discountPct = Math.round(discountRate * 100);
   const discountAmount = Math.round(subtotal * discountRate);
-  const total = Math.max(0, subtotal - discountAmount);
+  const total = Math.max(0, subtotal - discountAmount) + luxuryBoxTotal;
   const mode = '100';
   const method = selectedPayMethod;
   const upfront = total;
   const cod = 0;
-  return { totalQty, subtotal, discountRate, discountPct, discountAmount, total, mode, method, upfront, cod };
+  return { totalQty, subtotal, discountRate, discountPct, discountAmount, luxuryBoxCount, luxuryBoxTotal, total, mode, method, upfront, cod };
 }
 
 function updateFloatingBenefitBanner(totalQty, discountAmount) {
@@ -8764,7 +8822,7 @@ function handleFloatingBenefitClick() {
 }
 
 function updateCartSummary() {
-  const { totalQty, subtotal, discountAmount, total, mode, method, upfront, cod } = getCartTotals();
+  const { totalQty, subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, total, mode, method, upfront, cod } = getCartTotals();
 
   const tierName = totalQty >= 4 ? 'Beneficio VIP' : totalQty === 3 ? 'Beneficio Plus' : totalQty === 2 ? 'Precio Combo' : 'Sin activar';
   const discountPill = document.getElementById('cart-discount-pill');
@@ -8828,19 +8886,32 @@ function updateCartSummary() {
   if (s1DiscLbl) s1DiscLbl.textContent = tierLabel;
   if (s1Disc) s1Disc.textContent = `-${formatCOP(discountAmount)}`;
 
+  const s1LuxRow = document.getElementById('step1-luxury-row');
+  const s1LuxLbl = document.getElementById('step1-luxury-label');
+  const s1Lux = document.getElementById('step1-luxury');
+  if (s1LuxRow) s1LuxRow.hidden = luxuryBoxTotal <= 0;
+  if (s1LuxLbl) s1LuxLbl.textContent = `Caja de Lujo (${luxuryBoxCount} ${luxuryBoxCount === 1 ? 'reloj' : 'relojes'})`;
+  if (s1Lux) s1Lux.textContent = `+${formatCOP(luxuryBoxTotal)}`;
+
   const s1 = document.getElementById('step1-total');
   if (s1) s1.textContent = formatCOP(total);
 
   const sumSubRow = document.getElementById('summary-subtotal-row');
   const sumDiscRow = document.getElementById('summary-discount-row');
+  const sumLuxRow = document.getElementById('summary-luxury-row');
   if (sumSubRow) sumSubRow.hidden = !hasDiscount;
   if (sumDiscRow) sumDiscRow.hidden = !hasDiscount;
+  if (sumLuxRow) sumLuxRow.hidden = luxuryBoxTotal <= 0;
   const sumSub = document.getElementById('summary-subtotal');
   const sumDiscLbl = document.getElementById('summary-discount-label');
   const sumDisc = document.getElementById('summary-discount');
+  const sumLuxLbl = document.getElementById('summary-luxury-label');
+  const sumLux = document.getElementById('summary-luxury');
   if (sumSub) sumSub.textContent = formatCOP(subtotal);
   if (sumDiscLbl) sumDiscLbl.textContent = tierLabel;
   if (sumDisc) sumDisc.textContent = `-${formatCOP(discountAmount)}`;
+  if (sumLuxLbl) sumLuxLbl.textContent = `Caja de Lujo (${luxuryBoxCount} ${luxuryBoxCount === 1 ? 'reloj' : 'relojes'})`;
+  if (sumLux) sumLux.textContent = `+${formatCOP(luxuryBoxTotal)}`;
 
   document.getElementById('summary-total').textContent = formatCOP(total);
   document.getElementById('summary-upfront').textContent = formatCOP(upfront);
@@ -8899,7 +8970,7 @@ function copyCartImagesOnly(btn) {
   }).catch(() => {});
 }
 
-function recordQuickWhatsAppOrder({ subtotal, discountAmount, total, totalQty }) {
+function recordQuickWhatsAppOrder({ subtotal, discountAmount, luxuryBoxCount = 0, luxuryBoxTotal = 0, total, totalQty }) {
   const CLOUD_SYNC_KEY = 'vertice_cloud_sync_url_v1';
   const DEFAULT_CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbyu6zIhL1T4Ed0txFX2OOLlwLlokc6HS3kGMD5VS2h5iavizGK9TkDJ7qiI-VprSV4/exec';
   let syncUrl = DEFAULT_CLOUD_SYNC_URL;
@@ -8937,7 +9008,12 @@ function recordQuickWhatsAppOrder({ subtotal, discountAmount, total, totalQty })
       address: 'Por definir por WhatsApp',
       building: 'N/A',
       notes: 'Inició desde Confirmar disponibilidad en el carrito',
-      items: state.cart.map(i => { const p = CATALOG.find(x => x.id === i.id); return p ? `${i.qty}x ${p.name} (${p.ref})` : ''; }).filter(Boolean).join(', '),
+      items: state.cart.map(i => {
+        const p = CATALOG.find(x => x.id === i.id);
+        if (!p) return '';
+        const luxTxt = i.luxuryBox ? ' + Caja de Lujo (+$10.000 c/u)' : '';
+        return `${i.qty}x ${p.name} (${p.ref})${luxTxt}`;
+      }).filter(Boolean).join(', '),
       itemImages: state.cart.map(i => { const p = CATALOG.find(x => x.id === i.id); return p ? getProductShareImageUrl(p) : ''; }).filter(Boolean),
       itemDetails: state.cart.map(i => {
         const p = CATALOG.find(x => x.id === i.id);
@@ -8947,12 +9023,16 @@ function recordQuickWhatsAppOrder({ subtotal, discountAmount, total, totalQty })
           name: p.name,
           ref: p.ref,
           qty: i.qty,
+          luxuryBox: !!i.luxuryBox,
+          luxuryBoxExtra: i.luxuryBox ? 10000 * i.qty : 0,
           originalPrice: p.price,
           salePrice,
           hasDiscount: discountRatio > 0,
           image: getProductShareImageUrl(p) || ''
         };
       }).filter(Boolean),
+      luxuryBoxCount,
+      luxuryBoxTotal,
       total,
       mode: '100',
       method: 'Por definir en WhatsApp',
@@ -8982,19 +9062,23 @@ function confirmWhatsAppAvailability() {
     alert('Agrega al menos una pieza al carrito para confirmar disponibilidad por WhatsApp.');
     return;
   }
-  const { totalQty, subtotal, discountAmount, total } = getCartTotals();
-  recordQuickWhatsAppOrder({ subtotal, discountAmount, total, totalQty });
+  const { totalQty, subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, total } = getCartTotals();
+  recordQuickWhatsAppOrder({ subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, total, totalQty });
   const lines = state.cart.map(i => {
     const p = CATALOG.find(x => x.id === i.id);
     if (!p) return '';
     const imgUrl = getProductShareImageUrl(p);
-    return `- ${i.qty}x ${p.name} (${p.ref}) — ${formatCOP(p.price * i.qty)}${imgUrl ? `\n  Foto: ${imgUrl}` : ''}`;
+    const luxTxt = i.luxuryBox ? ` + Caja de Lujo (+${formatCOP(10000 * i.qty)})` : '';
+    return `- ${i.qty}x ${p.name} (${p.ref}) — ${formatCOP(p.price * i.qty)}${luxTxt}${imgUrl ? `\n  Foto: ${imgUrl}` : ''}`;
   }).filter(Boolean).join('\n');
   const tierLabel = totalQty >= 4 ? 'Beneficio VIP aplicado' : totalQty === 3 ? 'Beneficio Nivel Plus' : 'Beneficio Nivel Combo';
   const discountLine = discountAmount > 0
     ? `Subtotal: ${formatCOP(subtotal)}\n${tierLabel}: -${formatCOP(discountAmount)}\n`
     : '';
-  const msg = `Hola VÉRTICE, quiero confirmar disponibilidad en Bogotá de:\n\n${lines}\n\n${discountLine}Total estimado (caja y envío $0): ${formatCOP(total)}\n\nQuedo atento(a) para definir entrega y pago.`;
+  const luxuryLine = luxuryBoxTotal > 0
+    ? `Caja de Lujo (${luxuryBoxCount} ${luxuryBoxCount === 1 ? 'reloj' : 'relojes'}): +${formatCOP(luxuryBoxTotal)}\n`
+    : '';
+  const msg = `Hola VÉRTICE, quiero confirmar disponibilidad en Bogotá de:\n\n${lines}\n\n${discountLine}${luxuryLine}Total estimado (caja y envío $0): ${formatCOP(total)}\n\nQuedo atento(a) para definir entrega y pago.`;
   window.open(`https://wa.me/573167829495?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 }
 
@@ -9312,24 +9396,28 @@ function confirmWhatsAppOrder() {
   const building = (document.getElementById('cust-building') && document.getElementById('cust-building').value.trim()) || 'N/A';
   const notes = (document.getElementById('cust-notes') && document.getElementById('cust-notes').value.trim()) || 'Sin indicaciones adicionales';
 
-  const { totalQty, subtotal, discountAmount, total, mode, method, upfront, cod } = getCartTotals();
+  const { totalQty, subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, total, mode, method, upfront, cod } = getCartTotals();
   const lines = state.cart.map(i => {
     const p = CATALOG.find(x => x.id === i.id);
     if (!p) return '';
     const imgUrl = getProductShareImageUrl(p);
-    return `- ${i.qty}x ${p.name} (${p.ref}) — ${formatCOP(p.price * i.qty)}${imgUrl ? `\n  Foto: ${imgUrl}` : ''}`;
+    const luxTxt = i.luxuryBox ? ` + Caja de Lujo (+${formatCOP(10000 * i.qty)})` : '';
+    return `- ${i.qty}x ${p.name} (${p.ref}) — ${formatCOP(p.price * i.qty)}${luxTxt}${imgUrl ? `\n  Foto: ${imgUrl}` : ''}`;
   }).filter(Boolean).join('\n');
 
   const tierLabel = totalQty >= 4 ? 'Beneficio VIP aplicado' : totalQty === 3 ? 'Beneficio Nivel Plus' : 'Beneficio Nivel Combo';
   const discountLine = discountAmount > 0
     ? `Subtotal: ${formatCOP(subtotal)}\n${tierLabel}: -${formatCOP(discountAmount)}\n`
     : '';
+  const luxuryLine = luxuryBoxTotal > 0
+    ? `Caja de Lujo (${luxuryBoxCount} ${luxuryBoxCount === 1 ? 'reloj' : 'relojes'}): +${formatCOP(luxuryBoxTotal)}\n`
+    : '';
   const isLink = method.toLowerCase().includes('link');
   const linkNotice = isLink ? `\n🔗 *SOLICITUD DE LINK DE PAGO:* Por favor envíame el link de pago por este chat para realizar el pago.` : '';
   const remainingNotice = 'Pago completo al confirmar stock ($0 pendiente al recibir).';
   const trackingSteps = `\n\n*Flujo de seguimiento por este chat:*\n1️⃣ Confirmación de disponibilidad.\n2️⃣ Envío de soporte de pago (${formatCOP(upfront)}).\n3️⃣ Recibo confirmado y despacho en progreso.\n4️⃣ Aviso "En camino" para estar pendiente de recibir.\n5️⃣ Entrega 100% pagada.`;
 
-  const msg = `Hola VÉRTICE, quiero confirmar disponibilidad:\n\n*Piezas:*\n${lines}\n\n*Resumen:*\n${discountLine}Total (caja y domicilio 1–2 días hábiles incluido): ${formatCOP(total)}\nModalidad: ${remainingNotice}\nMedio de pago: ${method}${linkNotice}\n\n*Datos de entrega:*\nNombre: ${name}\nTeléfono: ${phone}\nCiudad: ${city}\nLocalidad: ${loc}\nBarrio: ${barrio}\nDirección: ${addr}\nEdificio / Conjunto: ${building}\nIndicaciones: ${notes}${trackingSteps}`;
+  const msg = `Hola VÉRTICE, quiero confirmar disponibilidad:\n\n*Piezas:*\n${lines}\n\n*Resumen:*\n${discountLine}${luxuryLine}Total (caja y domicilio 1–2 días hábiles incluido): ${formatCOP(total)}\nModalidad: ${remainingNotice}\nMedio de pago: ${method}${linkNotice}\n\n*Datos de entrega:*\nNombre: ${name}\nTeléfono: ${phone}\nCiudad: ${city}\nLocalidad: ${loc}\nBarrio: ${barrio}\nDirección: ${addr}\nEdificio / Conjunto: ${building}\nIndicaciones: ${notes}${trackingSteps}`;
 
   if (typeof trackVerticeEvent === 'function') {
     trackVerticeEvent('whatsapp', { total, mode, localidad: loc, items: totalQty });
@@ -9370,7 +9458,12 @@ function confirmWhatsAppOrder() {
       address: addr,
       building,
       notes,
-      items: state.cart.map(i => { const p = CATALOG.find(x => x.id === i.id); return p ? `${i.qty}x ${p.name} (${p.ref})` : ''; }).filter(Boolean).join(', '),
+      items: state.cart.map(i => {
+        const p = CATALOG.find(x => x.id === i.id);
+        if (!p) return '';
+        const luxTxt = i.luxuryBox ? ' + Caja de Lujo (+$10.000 c/u)' : '';
+        return `${i.qty}x ${p.name} (${p.ref})${luxTxt}`;
+      }).filter(Boolean).join(', '),
       itemImages: state.cart.map(i => { const p = CATALOG.find(x => x.id === i.id); return p ? getProductShareImageUrl(p) : ''; }).filter(Boolean),
       itemDetails: state.cart.map(i => {
         const p = CATALOG.find(x => x.id === i.id);
@@ -9380,12 +9473,16 @@ function confirmWhatsAppOrder() {
           name: p.name,
           ref: p.ref,
           qty: i.qty,
+          luxuryBox: !!i.luxuryBox,
+          luxuryBoxExtra: i.luxuryBox ? 10000 * i.qty : 0,
           originalPrice: p.price,
           salePrice,
           hasDiscount: discountRatio > 0,
           image: getProductShareImageUrl(p) || ''
         };
       }).filter(Boolean),
+      luxuryBoxCount,
+      luxuryBoxTotal,
       total,
       mode,
       method,
