@@ -208,59 +208,60 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Barra superior promocional -->
   <div class="bg-secondary text-on-secondary py-1.5 sm:py-gutter-sm px-gutter-md text-center border-b border-tertiary/40">
     <p class="font-body text-[12px] sm:text-body-sm tracking-wide leading-snug" data-design-text-token="body-sm">
-      Beneficio automático al llevar <span class="text-tertiary-container font-semibold">2+ piezas</span> · Bogotá 1–2 días hábiles ($0 envío) · Confirmamos stock antes de pagar
+      Beneficio automático al llevar <span class="text-tertiary-container font-semibold">2+ piezas</span> · Bogotá 1–2 días hábiles ($0 envío) · Confirmamos disponibilidad antes de tu reserva
     </p>
   </div>
 
   <!-- Encabezado fijo compartido -->
   <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
-    <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-2 sm:py-gutter-md flex flex-wrap items-center justify-between gap-2 sm:gap-gutter-md">
-      <a href="#inicio" onclick="return goHome(event)" class="flex items-center gap-2 sm:gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm group" aria-label="Ir al inicio de VÉRTICE">
+    <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-2 sm:py-gutter-md flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-gutter-md">
+      <a href="#inicio" onclick="return goHome(event)" class="flex items-center gap-2 sm:gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm group shrink-0" aria-label="Ir al inicio de VÉRTICE">
         <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-primary text-tertiary-container font-headline text-title-md sm:text-title-lg flex items-center justify-center border border-primary-container shrink-0" aria-hidden="true">V</span>
         <span class="flex flex-col">
           <span class="font-headline text-title-lg sm:text-headline-md text-on-surface leading-none tracking-tight" data-design-text-token="headline-md">VÉRTICE</span>
-          <span class="font-label text-[10px] sm:text-label-sm uppercase tracking-widest text-on-surface-variant mt-0.5">Piezas que elevan tu look</span>
+          <span class="font-label text-[10px] sm:text-label-sm uppercase tracking-widest text-on-surface-variant mt-0.5 whitespace-nowrap">Piezas que elevan tu look</span>
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Navegación principal">
-        <button type="button" onclick="quickFilterCategory(&#39;Todos&#39;)" id="nav-todos" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1 transition-colors duration-state-change">
+      <nav class="hidden lg:flex items-center gap-gutter-md shrink-0" aria-label="Navegación principal">
+        <button type="button" onclick="quickFilterCategory(&#39;Todos&#39;)" id="nav-todos" class="font-label text-label-md xl:text-label-lg text-primary border-b-2 border-primary pb-1 whitespace-nowrap transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Catálogo (695)</span>
         </button>
-        <button type="button" onclick="quickFilterCategory(&#39;Relojes&#39;)" id="nav-relojes" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface pb-1 border-b-2 border-transparent transition-colors duration-state-change">
+        <button type="button" onclick="quickFilterCategory(&#39;Relojes&#39;)" id="nav-relojes" class="font-label text-label-md xl:text-label-lg text-on-surface-variant hover:text-on-surface pb-1 border-b-2 border-transparent whitespace-nowrap transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Relojes (548)</span>
         </button>
-        <button type="button" onclick="quickFilterCategory(&#39;Gafas&#39;)" id="nav-gafas" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface pb-1 border-b-2 border-transparent transition-colors duration-state-change">
+        <button type="button" onclick="quickFilterCategory(&#39;Gafas&#39;)" id="nav-gafas" class="font-label text-label-md xl:text-label-lg text-on-surface-variant hover:text-on-surface pb-1 border-b-2 border-transparent whitespace-nowrap transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Gafas (147)</span>
         </button>
-        <button type="button" onclick="filterSaleOnly(true)" id="nav-sale" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-md font-bold tracking-wide hover:bg-secondary/90 transition-colors">
+        <button type="button" onclick="filterSaleOnly(true)" id="nav-sale" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-md font-bold tracking-wide whitespace-nowrap hover:bg-secondary/90 transition-colors">
           <span id="nav-sale-label">SALE (106)</span>
         </button>
       </nav>
 
-      <div class="flex items-center gap-gutter-sm sm:gap-gutter-md flex-1 md:flex-initial justify-end max-w-lg">
-        <label class="relative flex-1 md:w-56">
+      <div class="flex items-center gap-2 sm:gap-gutter-sm flex-1 lg:flex-initial justify-end min-w-0">
+        <label class="relative flex-1 min-w-[130px] lg:w-40 xl:w-44">
           <span class="sr-only">Buscar por marca, referencia o palabra clave</span>
           <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-md" aria-hidden="true">search</span>
           <input id="live-search" type="search" placeholder="Buscar..." class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-9 pr-gutter-sm py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
         </label>
 
-        <button type="button" onclick="openQuickCatalog()" class="inline-flex items-center gap-1.5 px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-10 rounded bg-tertiary-container text-on-tertiary-container font-label text-label-md font-bold border border-tertiary hover:bg-tertiary-container/85 transition-colors duration-state-change shrink-0" aria-label="Abrir Catálogo Rápido en 3 toques">
+        <button type="button" onclick="openQuickCatalog()" class="inline-flex items-center gap-1.5 px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-10 rounded bg-tertiary-container text-on-tertiary-container font-label text-label-md font-bold border border-tertiary hover:bg-tertiary-container/85 transition-colors duration-state-change shrink-0 whitespace-nowrap" aria-label="Abrir Catálogo Rápido en 3 toques">
           <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">bolt</span>
-          <span>Catálogo rápido</span>
+          <span class="hidden sm:inline">Catálogo rápido</span>
+          <span class="sm:hidden">Rápido</span>
         </button>
 
-        <button type="button" onclick="openQuickGuide()" class="inline-flex items-center gap-1.5 px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-10 rounded bg-surface-container-lowest text-on-surface font-label text-label-md border border-outline-variant hover:border-primary transition-colors duration-state-change shrink-0" aria-label="Abrir guía rápida de compra">
+        <button type="button" onclick="openQuickGuide()" title="¿Cómo comprar?" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-gutter-sm min-h-10 rounded bg-surface-container-lowest text-on-surface font-label text-label-md border border-outline-variant hover:border-primary transition-colors duration-state-change shrink-0 whitespace-nowrap" aria-label="Abrir guía rápida de compra">
           <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">help_outline</span>
-          <span class="hidden sm:inline">¿Cómo comprar?</span>
+          <span class="hidden 2xl:inline">¿Cómo comprar?</span>
         </button>
 
-        <button type="button" id="nav-sale-mobile-btn" onclick="filterSaleOnly(true)" class="inline-flex items-center gap-1 px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-10 rounded bg-secondary text-on-secondary font-label text-label-md sm:text-label-lg font-bold border border-tertiary-container hover:bg-secondary/90 transition-colors duration-state-change shrink-0" aria-label="Ver los 106 productos en SALE">
+        <button type="button" id="nav-sale-mobile-btn" onclick="filterSaleOnly(true)" class="lg:hidden inline-flex items-center gap-1 px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-10 rounded bg-secondary text-on-secondary font-label text-label-md sm:text-label-lg font-bold border border-tertiary-container hover:bg-secondary/90 transition-colors duration-state-change shrink-0 whitespace-nowrap" aria-label="Ver los 106 productos en SALE">
           <span class="material-symbols-outlined text-title-md text-tertiary-container" aria-hidden="true">local_offer</span>
           <span>SALE</span>
         </button>
 
-        <button type="button" onclick="openCartDrawer()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg border border-primary hover:bg-primary-container transition-colors duration-state-change shrink-0">
+        <button type="button" onclick="openCartDrawer()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-sm sm:px-gutter-md py-gutter-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg border border-primary hover:bg-primary-container transition-colors duration-state-change shrink-0 whitespace-nowrap">
           <span class="material-symbols-outlined text-title-md text-tertiary-container" aria-hidden="true">shopping_bag</span>
           <span class="hidden sm:inline" data-design-text-token="label-lg">Carrito</span>
           <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-mono-sm tabular-nums">0</span>
@@ -286,6 +287,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p class="font-body text-body-lg text-on-primary/80 max-w-prose text-pretty" data-design-text-token="body-lg">
             El reloj o las gafas correctas hablan por ti antes de que digas una palabra. Piezas pensadas para potenciar tu imagen personal y acompañarte con seguridad y confianza en cada momento.
           </p>
+
+          <!-- Botón a prueba de todo: Catálogo Rápido en 3 toques -->
+          <button type="button" onclick="openQuickCatalog()" class="w-full text-left rounded-xl bg-surface-container-lowest text-on-surface border-[3px] border-tertiary-container p-3.5 sm:p-4 shadow-xl hover:bg-tertiary-container/25 hover:border-tertiary transition-all duration-state-change flex items-center justify-between gap-3 group">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-secondary text-tertiary-container flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                <span class="material-symbols-outlined text-[24px] sm:text-[28px]" aria-hidden="true">bolt</span>
+              </span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-label text-[11px] font-extrabold uppercase tracking-wider text-secondary">¿No quieres buscar entre tantos productos?</span>
+                </div>
+                <p class="font-headline text-title-md sm:text-title-lg font-bold text-primary leading-snug">Elige en 3 toques y mira solo 3 a 12 opciones para ti</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Sin perder tiempo navegando · Te mostramos justo lo que buscas</p>
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-1 px-3 sm:px-4 py-2 rounded-lg bg-primary text-on-primary font-label text-label-md font-bold whitespace-nowrap group-hover:bg-primary-container transition-colors">
+              <span>Empezar</span>
+              <span class="material-symbols-outlined text-title-md text-tertiary-container" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
 
           <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-gutter-md pt-gutter-xs">
             <button type="button" onclick="if (window.innerWidth &lt; 1024) { openMobileFilters(); } else { document.getElementById(&#39;catalogo-principal&#39;).scrollIntoView({ behavior: &#39;smooth&#39; }); }" class="animate-filter-pulse w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-2.5 px-4 sm:px-6 py-3.5 sm:py-4 min-h-[56px] sm:min-h-[64px] rounded-xl bg-tertiary-container text-on-tertiary-container font-label border-[3px] border-secondary hover:bg-surface-container-lowest transition-colors duration-state-change">
@@ -477,10 +498,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-gutter-xs">
             <div class="flex flex-wrap items-center gap-2">
               <span id="sale-section-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-secondary text-on-secondary font-label text-label-md font-bold uppercase tracking-wider">SALE · 106 PIEZAS</span>
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-md font-semibold">Últimas unidades en bodega</span>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-label-md font-semibold">Últimas unidades disponibles</span>
             </div>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-1">Sección SALE · Precios especiales en todos los rangos</h2>
-            <p id="sale-section-desc" class="font-body text-body-md text-on-surface-variant">106 referencias seleccionadas en relojes y gafas. Confirmamos stock antes de cobrar y entregamos en 1 a 2 días hábiles en Bogotá con caja incluida y domicilio $0.</p>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-1">Sección SALE · Lo que se va hoy, no vuelve a este precio</h2>
+            <p id="sale-section-desc" class="font-body text-body-md text-on-surface-variant">Solo 106 piezas seleccionadas en relojes y gafas; cuando se agota la última unidad, sale de la selección. Validamos disponibilidad real por WhatsApp y entregamos en Bogotá en 1 a 2 días hábiles con caja incluida y domicilio $0.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <div class="inline-flex items-center gap-1.5 bg-surface-container-low border border-outline-variant rounded-md px-2 py-1.5">
@@ -494,7 +515,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <button type="button" onclick="filterSaleOnly(true)" class="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-md bg-secondary text-on-secondary font-label text-label-lg font-bold border-2 border-tertiary-container hover:bg-secondary/90 transition-colors">
               <span class="material-symbols-outlined text-title-md text-tertiary-container" aria-hidden="true">local_offer</span>
-              <span>Ver los 106 en catálogo →</span>
+              <span id="sale-section-cta-label">Ver los 106 en catálogo →</span>
             </button>
           </div>
         </div>
@@ -604,9 +625,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-gutter-xs border-t border-outline-variant pt-gutter-sm">
               <div class="flex items-center justify-between">
                 <h3 class="font-label text-title-sm font-bold text-primary uppercase tracking-wide" data-design-text-token="title-sm">Para quién</h3>
-                <span class="font-body text-body-sm text-on-surface-variant">Incluye Unisex</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Unisex y Pareja</span>
               </div>
               <div id="filter-gender" class="flex flex-col gap-1"></div>
+            </div>
+
+            <!-- 2b. Set / Accesorios -->
+            <div id="filter-set-wrap" class="flex flex-col gap-gutter-xs border-t border-outline-variant pt-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-label text-title-sm font-bold text-primary uppercase tracking-wide" data-design-text-token="title-sm">Set / Accesorios</h3>
+                <span class="font-body text-body-sm text-on-surface-variant">Anillo · Pulsera</span>
+              </div>
+              <div id="filter-set" class="flex flex-col gap-1"></div>
             </div>
 
             <!-- 3. Marca / Línea -->
@@ -665,7 +695,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">verified</span>
               <div>
                 <h3 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Pago 100% o 50% / 50% al confirmar</h3>
-                <p class="font-body text-body-sm text-on-surface-variant">Confirmamos disponibilidad por WhatsApp antes de cobrar. Paga 100% o 50% al confirmar y 50% en la entrega (sin el 100% cancelado no se entrega).</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Validamos disponibilidad inmediata por WhatsApp antes de confirmar tu pedido. Elige 100% al confirmar o 50% al reservar y 50% al recibir (completando el 100% en la entrega).</p>
               </div>
             </div>
             <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
@@ -800,11 +830,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <summary class="font-label text-label-md text-on-surface font-semibold cursor-pointer list-none flex items-center justify-between gap-2">
                 <span class="flex items-center gap-2">
                   <span class="font-mono text-mono-sm text-secondary font-bold">01</span>
-                  <span>¿Cómo verifico disponibilidad antes de pagar?</span>
+                  <span>¿Cómo verifican disponibilidad antes de reservar?</span>
                 </span>
                 <span class="material-symbols-outlined text-title-md text-primary transition-transform duration-200 group-open:rotate-180">expand_more</span>
               </summary>
-              <p class="font-body text-body-sm text-on-surface-variant pt-2.5 pl-6">Al escribirnos por WhatsApp confirmamos disponibilidad real en bodega antes de cualquier transferencia. Una vez confirmado, eliges pagar el 100% o abonar el 50% al confirmar pedido y el 50% restante en la entrega (no se entrega ningún producto sin estar cancelado al 100%).</p>
+              <p class="font-body text-body-sm text-on-surface-variant pt-2.5 pl-6">Al escribirnos por WhatsApp confirmamos disponibilidad real antes de cualquier transferencia. Una vez confirmado, eliges pagar el 100% o reservar con el 50% y completar el 50% restante al recibir tu pedido.</p>
             </details>
 
             <details class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md group open:border-primary transition-colors">
@@ -815,7 +845,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </span>
                 <span class="material-symbols-outlined text-title-md text-primary transition-transform duration-200 group-open:rotate-180">expand_more</span>
               </summary>
-              <p class="font-body text-body-sm text-on-surface-variant pt-2.5 pl-6">Nunca pagas antes de confirmar stock. Si justo se agotó, te mostramos al instante 2 o 3 tonos equivalentes disponibles para despacho inmediato.</p>
+              <p class="font-body text-body-sm text-on-surface-variant pt-2.5 pl-6">Nunca transfieres antes de confirmar disponibilidad. Si justo se agotó, te mostramos al instante 2 o 3 tonos equivalentes listos para despacho inmediato.</p>
             </details>
 
             <details class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md group open:border-primary transition-colors">
@@ -826,7 +856,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </span>
                 <span class="material-symbols-outlined text-title-md text-primary transition-transform duration-200 group-open:rotate-180">expand_more</span>
               </summary>
-              <p class="font-body text-body-sm text-on-surface-variant pt-2.5 pl-6">Aceptamos Nequi directo, Llave Bre-B y Link de pago seguro (PSE, tarjeta débito o crédito), en modalidad 100% al confirmar disponibilidad o 50% al confirmar pedido y 50% en la entrega (sin el 100% cancelado no se entrega).</p>
+              <p class="font-body text-body-sm text-on-surface-variant pt-2.5 pl-6">Aceptamos Nequi directo, Llave Bre-B y Link de pago seguro (PSE, tarjeta débito o crédito), en modalidad 100% al confirmar o 50% al reservar y 50% al recibir (completando el 100% en la entrega).</p>
             </details>
 
             <details class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md group open:border-primary transition-colors">
@@ -837,7 +867,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </span>
                 <span class="material-symbols-outlined text-title-md text-primary transition-transform duration-200 group-open:rotate-180">expand_more</span>
               </summary>
-              <p class="font-body text-body-sm text-on-surface-variant pt-2.5 pl-6">Todas las piezas incluyen caja y domicilio en Bogotá en 1 a 2 días hábiles ($0 adicional). Confirmamos stock real antes de cobrar.</p>
+              <p class="font-body text-body-sm text-on-surface-variant pt-2.5 pl-6">Todas las piezas incluyen caja y domicilio en Bogotá en 1 a 2 días hábiles ($0 adicional). Verificamos disponibilidad inmediata en bodega antes de confirmar tu pedido.</p>
             </details>
           </div>
         </div>
@@ -845,6 +875,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
   </main>
+
+  <!-- Botón flotante siempre visible para Catálogo Rápido -->
+  <button type="button" onclick="openQuickCatalog()" class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-30 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-secondary text-on-secondary border-2 border-tertiary-container shadow-2xl hover:bg-primary hover:text-on-primary transition-colors duration-state-change group" aria-label="Abrir Catálogo Rápido en 3 toques">
+    <span class="w-7 h-7 rounded-full bg-tertiary-container text-secondary flex items-center justify-center shrink-0">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+    </span>
+    <span class="font-label text-label-md sm:text-label-lg font-extrabold tracking-wide whitespace-nowrap">¿No sabes cuál elegir? Ver 3–12 opciones</span>
+  </button>
 
   <!-- Modal de Vista Rápida -->
   <div id="quick-view-modal" hidden onclick="if(event.target===this)closeQuickView()" class="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 pt-4 pb-4 sm:p-gutter-md bg-on-surface/55 backdrop-blur-xs overflow-y-auto" role="dialog" aria-modal="true">
@@ -934,6 +972,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div id="qv-colors" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
           </div>
 
+          <div id="qv-set-info" hidden class="rounded-md border border-secondary/35 bg-secondary-container/45 p-2.5 flex flex-col gap-2">
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5" aria-hidden="true">featured_seasonal_and_gifts</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="qv-set-title" class="font-label text-label-sm text-secondary font-bold">Set completo incluido</span>
+                  <span id="qv-set-badge" class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-secondary text-on-secondary shrink-0">Incluido</span>
+                </div>
+                <p id="qv-set-desc" class="font-body text-[11px] text-on-surface-variant leading-snug mt-0.5"></p>
+              </div>
+            </div>
+            <label id="qv-set-addon-wrap" hidden class="flex items-start gap-2.5 pt-2 border-t border-secondary/20 cursor-pointer select-none">
+              <input type="checkbox" id="qv-set-addon-chk" class="mt-0.5 w-4 h-4 accent-secondary rounded border-outline-variant cursor-pointer">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="qv-set-addon-title" class="font-label text-label-sm text-on-surface font-semibold">Agregar Set de accesorios</span>
+                  <span id="qv-set-addon-price" class="font-mono text-[11px] font-bold text-secondary shrink-0">+$40.000</span>
+                </div>
+                <p class="font-body text-[11px] text-on-surface-variant leading-snug mt-0.5">Solo pagas el excedente del set (sin recargo adicional de caja ni envío).</p>
+              </div>
+            </label>
+            <p class="font-body text-[10.5px] text-on-surface-variant leading-snug pt-1.5 border-t border-secondary/15">
+              <strong class="text-on-surface font-semibold">Nota de cuidado:</strong> Los accesorios del set son piezas de bisutería fina (no son oro ni plata). Para conservar su brillo y acabado, evita el contacto con agua, perfumes, cremas o humedad; límpialos en seco con un paño suave y guárdalos por separado.
+            </p>
+          </div>
+
           <div id="qv-box-upgrade" hidden class="rounded-md border border-tertiary/40 bg-surface-container-low p-2.5">
             <label class="flex items-start gap-2.5 cursor-pointer select-none">
               <input type="checkbox" id="qv-box-upgrade-chk" class="mt-0.5 w-4 h-4 accent-primary rounded border-outline-variant cursor-pointer">
@@ -964,7 +1028,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <p class="font-body text-[12px] text-on-surface-variant text-center flex items-center justify-center gap-1">
               <span class="material-symbols-outlined text-[14px] text-tertiary" aria-hidden="true">verified_user</span>
-              <span>Pago 100% al confirmar disponibilidad, o 50% al confirmar y 50% en la entrega (sin cancelar el 100% no se entrega).</span>
+              <span>Pago 100% al confirmar disponibilidad, o 50% al reservar y 50% al recibir (completando el 100% en la entrega).</span>
             </p>
           </div>
 
@@ -1109,6 +1173,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-body text-body-sm">Caja de Lujo adicional</span>
             <span id="step1-box-total" class="font-mono text-mono-sm font-semibold tabular-nums">+$0 COP</span>
           </div>
+          <div id="step1-set-row" hidden class="flex items-baseline justify-between text-on-surface-variant">
+            <span class="font-body text-body-sm">Set de accesorios opcional</span>
+            <span id="step1-set-total" class="font-mono text-mono-sm font-semibold tabular-nums">+$0 COP</span>
+          </div>
           <div class="flex items-baseline justify-between">
             <span class="font-body text-body-md text-on-surface-variant">Total estimado (caja y envío $0)</span>
             <span id="step1-total" class="font-headline text-title-lg text-on-surface tabular-nums font-semibold">$0 COP</span>
@@ -1215,7 +1283,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="px-gutter-sm py-2 rounded border border-tertiary/40 bg-tertiary-container/35 text-on-surface font-body text-[12px] flex items-start gap-2">
           <span class="material-symbols-outlined text-[16px] text-tertiary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
-          <span><strong>Regla de entrega:</strong> no se entrega ningún producto sin ser cancelado al 100%.</span>
+          <span><strong>Modalidad de entrega:</strong> Tu pedido se entrega al completar el 100% del valor (100% al confirmar o 50% al reservar + 50% al recibir).</span>
         </div>
 
         <div class="flex flex-col gap-gutter-xs pt-1">
@@ -1296,6 +1364,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span>Caja de Lujo adicional</span>
             <span id="summary-box-total" class="tabular-nums font-medium">+$0 COP</span>
           </div>
+          <div id="summary-set-row" hidden class="flex justify-between font-body text-body-sm text-on-surface-variant">
+            <span>Set de accesorios opcional</span>
+            <span id="summary-set-total" class="tabular-nums font-medium">+$0 COP</span>
+          </div>
           <div class="flex justify-between font-body text-body-sm text-on-surface-variant">
             <span>Total (caja y domicilio $0 · 1–2 días hábiles)</span>
             <span id="summary-total" class="tabular-nums text-on-surface font-semibold">$0 COP</span>
@@ -1309,7 +1381,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="summary-cod" class="tabular-nums">$0 COP</span>
           </div>
           <p id="process-note" class="font-body text-body-sm text-secondary pt-gutter-xs border-t border-outline-variant">
-            1. Confirmamos disponibilidad por WhatsApp → 2. Pagas el 100% vía Nequi directo (al 316 782 9495). No se entrega producto sin estar cancelado al 100%.
+            1. Confirmamos disponibilidad por WhatsApp → 2. Pagas el 100% vía Nequi directo (al 316 782 9495) para despacho prioritario.
           </p>
         </div>
         <div id="payment-breakdown-box" hidden class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface">
@@ -1361,7 +1433,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Cuerpo desplazable -->
       <div style="min-height: 0;" class="flex-1 min-h-0 overflow-y-auto px-4 py-3.5 sm:px-gutter-xl sm:py-gutter-md flex flex-col gap-gutter-md overscroll-contain">
         <p class="font-body text-body-sm text-on-surface-variant">
-          Sin complicaciones ni letras pequeñas. Confirmamos stock real antes de cualquier pago.
+          Sin complicaciones ni letras pequeñas. Verificamos disponibilidad en bodega antes de tu reserva.
         </p>
 
         <ol class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
@@ -1381,7 +1453,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-label text-label-md text-on-surface font-semibold">Confirma stock por WhatsApp</span>
             </div>
             <p class="font-body text-body-sm text-on-surface-variant">
-              Confirmamos disponibilidad antes de cobrar y te pedimos <strong>nombre, teléfono, ciudad, barrio y dirección completa</strong>.
+              Validamos disponibilidad inmediata en bodega y te pedimos <strong>nombre, teléfono, ciudad, barrio y dirección completa</strong>.
             </p>
           </li>
 
@@ -1391,7 +1463,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-label text-label-md text-on-surface font-semibold">Elige cómo pagar</span>
             </div>
             <p class="font-body text-body-sm text-on-surface-variant">
-              <strong>100% al confirmar disponibilidad</strong>, o <strong>50% al confirmar pedido y 50% en la entrega</strong> (no se entrega producto sin estar cancelado al 100%).
+              <strong>100% al confirmar disponibilidad</strong>, o <strong>50% al reservar y 50% al recibir</strong> (completando el 100% en la entrega).
             </p>
             <div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-on-surface">
               <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant font-label text-[11px]">
@@ -1422,7 +1494,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-0.5">
             <span class="font-label text-label-md text-on-surface font-semibold">¿Qué filtros tienes disponibles para encontrar rápido?</span>
             <p class="font-body text-body-sm text-on-surface-variant">
-              En el botón titilante <strong>FILTRAR CATÁLOGO</strong> puedes combinar: <strong>Categoría</strong> (Relojes o Gafas), <strong>Para quién</strong> (Hombre, Mujer, Unisex), <strong>Marca</strong>, <strong>Estilo</strong> (Ejecutivo, Deportivo, Joyería, Moda), <strong>Color</strong>, <strong>Precio</strong> y <strong>Pulso</strong>.
+              En el botón titilante <strong>FILTRAR CATÁLOGO</strong> puedes combinar: <strong>Categoría</strong> (Relojes o Gafas), <strong>Para quién</strong> (Hombre, Mujer, Unisex, Pareja), <strong>Set / Accesorios</strong> (Pulsera, Anillo o Ambos), <strong>Marca</strong>, <strong>Estilo</strong>, <strong>Color</strong>, <strong>Precio</strong> y <strong>Pulso</strong>.
             </p>
           </div>
         </div>
@@ -1478,6 +1550,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <button type="button" data-qc-gen="Hombre" onclick="setQuickCatalogFilter(&#39;gen&#39;,&#39;Hombre&#39;)" class="qc-gen-btn px-3 py-2 sm:py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-xs font-semibold transition-colors">Caballero</button>
               <button type="button" data-qc-gen="Mujer" onclick="setQuickCatalogFilter(&#39;gen&#39;,&#39;Mujer&#39;)" class="qc-gen-btn px-3 py-2 sm:py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-xs font-semibold transition-colors">Dama</button>
               <button type="button" data-qc-gen="Unisex" onclick="setQuickCatalogFilter(&#39;gen&#39;,&#39;Unisex&#39;)" class="qc-gen-btn px-3 py-2 sm:py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-xs font-semibold transition-colors">Unisex</button>
+              <button type="button" data-qc-gen="Pareja" onclick="setQuickCatalogFilter(&#39;gen&#39;,&#39;Pareja&#39;)" class="qc-gen-btn px-3 py-2 sm:py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-xs font-semibold transition-colors">Pareja (Dúo)</button>
               <button type="button" data-qc-gen="Todos" onclick="setQuickCatalogFilter(&#39;gen&#39;,&#39;Todos&#39;)" class="qc-gen-btn px-3 py-2 sm:py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-xs font-semibold transition-colors">Todos</button>
             </div>
           </div>
@@ -1493,11 +1566,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <span class="font-label text-[11px] font-bold uppercase tracking-wider text-secondary">4. Calidad</span>
+            <span class="font-label text-[11px] font-bold uppercase tracking-wider text-secondary">4. Calidad y Sets</span>
             <div class="flex flex-wrap gap-1.5" id="qc-line-pills">
               <button type="button" data-qc-line="Original" onclick="setQuickCatalogFilter(&#39;line&#39;,&#39;Original&#39;)" class="qc-line-btn px-2.5 py-2 sm:py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-xs font-semibold transition-colors">Original</button>
               <button type="button" data-qc-line="Réplica AAA" onclick="setQuickCatalogFilter(&#39;line&#39;,&#39;Réplica AAA&#39;)" class="qc-line-btn px-2.5 py-2 sm:py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-xs font-semibold transition-colors">Réplica AAA</button>
               <button type="button" data-qc-line="Todos" onclick="setQuickCatalogFilter(&#39;line&#39;,&#39;Todos&#39;)" class="qc-line-btn px-2.5 py-2 sm:py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-xs font-semibold transition-colors">Todas</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1" id="qc-set-pills">
+              <button type="button" data-qc-set="Todos" onclick="setQuickCatalogFilter(&#39;setType&#39;,&#39;Todos&#39;)" class="qc-set-btn px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-[11px] font-semibold transition-colors">Todos</button>
+              <button type="button" data-qc-set="Set con Pulsera" onclick="setQuickCatalogFilter(&#39;setType&#39;,&#39;Set con Pulsera&#39;)" class="qc-set-btn px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-[11px] font-semibold transition-colors">Con Pulsera</button>
+              <button type="button" data-qc-set="Set con Anillo" onclick="setQuickCatalogFilter(&#39;setType&#39;,&#39;Set con Anillo&#39;)" class="qc-set-btn px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-[11px] font-semibold transition-colors">Con Anillo</button>
+              <button type="button" data-qc-set="Set Pulsera + Anillo (Ambos)" onclick="setQuickCatalogFilter(&#39;setType&#39;,&#39;Set Pulsera + Anillo (Ambos)&#39;)" class="qc-set-btn px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-[11px] font-semibold transition-colors">Pulsera + Anillo</button>
             </div>
           </div>
         </div>
@@ -1523,7 +1602,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <div class="px-4 py-2.5 sm:px-gutter-xl border-t border-outline-variant bg-surface-container-low text-[11px] font-body text-on-surface-variant flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <span>Pago <strong>100% al confirmar disponibilidad</strong> o <strong>50% al confirmar + 50% en la entrega</strong> (no se entrega sin cancelar al 100%).</span>
+        <span>Pago <strong>100% al confirmar disponibilidad</strong> o <strong>50% al reservar + 50% al recibir</strong> (completando el 100% en la entrega).</span>
         <span class="font-mono text-primary font-semibold">Envío $0 Bogotá · 1–2 días hábiles</span>
       </div>
     </div>
@@ -1541,13 +1620,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-md uppercase tracking-wider text-tertiary-container" data-design-text-token="label-md">Garantías Bogotá</span>
         <p class="font-body text-body-sm text-on-primary/80" data-design-text-token="body-sm">
-          Caja incluida · Entrega en Bogotá en 1 a 2 días hábiles · Confirmamos disponibilidad real antes de que pagues
+          Caja incluida · Entrega en Bogotá en 1 a 2 días hábiles · Verificamos disponibilidad antes de tu reserva
         </p>
       </div>
       <div class="flex flex-col gap-gutter-xs">
         <span class="font-label text-label-md uppercase tracking-wider text-tertiary-container" data-design-text-token="label-md">Medios de pago</span>
         <p class="font-body text-body-sm text-on-primary/80" data-design-text-token="body-sm">
-          Pago 100% al confirmar disponibilidad, o 50% al confirmar pedido y 50% en la entrega (Nequi, Bre-B o Link). No se entrega sin cancelar el 100%.
+          Pago 100% al confirmar disponibilidad, o 50% al reservar y 50% al recibir completando el 100% en la entrega (Nequi, Bre-B o Link).
         </p>
       </div>
     </div>
@@ -3952,15 +4031,58 @@ function extractPreciseColors(item) {
   return [...res];
 }
 
+const SET_AMBOS_REFS = new Set([
+  'REF. RD-01','REF. RD-02','REF. RD-03','REF. RD-04','REF. RD-05','REF. RD-06','REF. RD-07',
+  'REF. RD-08','REF. RD-09','REF. RD-10','REF. RD-11','REF. RD-12','REF. RD-13',
+  'REF. SM-3030','REF. SM-3031','REF. SM-3032','REF. SM-3033','REF. SM-3034'
+]);
+const SET_PULSERA_REFS = new Set([
+  'REF. SM-3028','REF. SM-3029','REF. SM-3043','REF. SM-3044','REF. SM-3045'
+]);
+
+const SET_INCLUDED_REFS = new Set(['REF. RD-01', 'REF. RD-02']);
+
+function detectSetMetadata(item) {
+  const explicit = String(item.setType || '').toLowerCase().trim();
+  let setType = 'none';
+  if (explicit === 'pulsera' || explicit === 'anillo' || explicit === 'ambos') {
+    setType = explicit;
+  } else if (SET_AMBOS_REFS.has(item.ref)) {
+    setType = 'ambos';
+  } else if (SET_PULSERA_REFS.has(item.ref)) {
+    setType = 'pulsera';
+  } else {
+    const txt = `${item.name || ''} ${item.description || ''} ${item.tags || ''} ${item.detailRaw || ''}`;
+    const hasAnillo = /\banillo(s)?\b/i.test(txt);
+    const hasPulsera = /\bpulsera(s)?\b|\bbracelet\b|\bbrazalete\b/i.test(txt);
+    if ((hasAnillo && hasPulsera) || /\bjewelry\s*set\b/i.test(txt)) setType = 'ambos';
+    else if (hasAnillo) setType = 'anillo';
+    else if (hasPulsera || /\bset\b/i.test(item.name || '') || item.hasSetOption) setType = 'pulsera';
+  }
+  const setLabel = setType === 'ambos' ? 'Set: Pulsera + Anillo' : setType === 'pulsera' ? 'Set: Incluye Pulsera' : setType === 'anillo' ? 'Set: Incluye Anillo' : '';
+  const setContents = setType === 'ambos' ? 'Reloj + Pulsera + Anillo' : setType === 'pulsera' ? 'Reloj + Pulsera' : setType === 'anillo' ? 'Reloj + Anillo' : '';
+  const setIncluded = setType !== 'none' && (item.setIncluded === true || SET_INCLUDED_REFS.has(item.ref));
+  let setExtraPrice = 0;
+  if (setType !== 'none' && !setIncluded) {
+    if (Number(item.setExtraPrice) > 0) setExtraPrice = Number(item.setExtraPrice);
+    else if (Number(item.setAddonProvCost) > 0) setExtraPrice = Number(item.setAddonProvCost) * 2;
+    else setExtraPrice = 40000; // Excedente proveedor ($20.000) × 2, sin recargo extra de caja ni envío
+  }
+  return { setType, setLabel, setContents, setExtraPrice, setIncluded };
+}
+
 function buildProduct(item, idx) {
   const isWatch = item.category === 'Relojes';
   const upper = item.name.toUpperCase();
   const styleUpper = (item.styleRaw || item.style || '').toUpperCase();
   const strapUpper = (item.strapRaw || item.strap || '').toUpperCase();
-  const normalizedGender = item.gender === 'Dama' ? 'Mujer' : (item.gender || 'Unisex');
+  const pairText = `${item.gender || ''} ${item.name || ''} ${item.tags || ''} ${item.description || ''}`;
+  const isPairItem = /\b(pareja|parejas|d[uú]o)\b/i.test(pairText);
+  const normalizedGender = isPairItem ? 'Pareja' : (item.gender === 'Dama' ? 'Mujer' : (item.gender || 'Unisex'));
   const normalizedStrap = item.strap === 'Silicona / Caucho' ? 'Correa de silicona' : item.strap;
   const normalizedDetail = item.detail === 'Fecha / Subesfera' ? 'Cronógrafo / Subesferas' : item.detail;
   const preciseColors = extractPreciseColors(item);
+  const setMeta = detectSetMetadata(item);
 
   let intention = 'autoridad';
   if (item.style === 'Deportivo / Racing') intention = 'deportivo';
@@ -4102,6 +4224,7 @@ function buildProduct(item, idx) {
     strap: normalizedStrap,
     detail: normalizedDetail,
     colors: preciseColors,
+    ...setMeta,
     price: effectivePrice,
     comparePrice,
     isSale: isSaleActive,
@@ -4121,6 +4244,7 @@ const state = {
   search: '',
   category: 'Todos',
   gender: 'Todos',
+  setType: 'Todos',
   brand: 'Todas',
   color: 'Todos',
   price: 'Todos',
@@ -4347,10 +4471,19 @@ setInterval(() => {
 }, 5500);
 
 // === FILTRADO CRUZADO EN TIEMPO REAL ===
+function matchesSetFilter(p, opt) {
+  if (!opt || opt === 'Todos') return true;
+  if (opt === 'Con accesorios (Todos los sets)') return p.setType && p.setType !== 'none';
+  if (opt === 'Set con Pulsera') return p.setType === 'pulsera' || p.setType === 'ambos';
+  if (opt === 'Set con Anillo') return p.setType === 'anillo' || p.setType === 'ambos';
+  if (opt === 'Set Pulsera + Anillo (Ambos)') return p.setType === 'ambos';
+  return true;
+}
+
 function matchesFilters(p, ignoreKey = null) {
   if (state.search) {
     const q = state.search.toLowerCase();
-    const hay = `${p.name} ${p.ref} ${p.brand} ${p.category} ${p.gender} ${p.colorRaw || ''} ${(p.colors || []).join(' ')} ${p.tags} ${p.description}`.toLowerCase();
+    const hay = `${p.name} ${p.ref} ${p.brand} ${p.category} ${p.gender} ${p.setLabel || ''} ${p.setContents || ''} ${p.colorRaw || ''} ${(p.colors || []).join(' ')} ${p.tags} ${p.description}`.toLowerCase();
     if (!hay.includes(q)) return false;
   }
   if (ignoreKey !== 'category' && state.category !== 'Todos' && p.category !== state.category) return false;
@@ -4358,7 +4491,9 @@ function matchesFilters(p, ignoreKey = null) {
     if (state.gender === 'Hombre' && p.gender !== 'Hombre' && p.gender !== 'Unisex') return false;
     if (state.gender === 'Mujer' && p.gender !== 'Mujer' && p.gender !== 'Unisex') return false;
     if (state.gender === 'Unisex' && p.gender !== 'Unisex') return false;
+    if (state.gender === 'Pareja' && p.gender !== 'Pareja') return false;
   }
+  if (ignoreKey !== 'setType' && !matchesSetFilter(p, state.setType)) return false;
   if (ignoreKey !== 'brand' && state.brand !== 'Todas' && p.brand !== state.brand) return false;
   if (ignoreKey !== 'color' && state.color !== 'Todos') {
     if (Array.isArray(p.colors)) {
@@ -4397,7 +4532,8 @@ const COLOR_SWATCHES = {
 
 const FILTER_OPTIONS = {
   category: ['Todos', 'Relojes', 'Gafas'],
-  gender: ['Todos', 'Hombre', 'Mujer', 'Unisex'],
+  gender: ['Todos', 'Hombre', 'Mujer', 'Unisex', 'Pareja'],
+  setType: ['Todos', 'Con accesorios (Todos los sets)', 'Set con Pulsera', 'Set con Anillo', 'Set Pulsera + Anillo (Ambos)'],
   brand: [
     'Todas', 'G-Force Original', 'Saint Original', 'Rolex', 'Richard Mille', 'Ray-Ban', 'Miu·Miu',
     'Casio G-Shock & Ana-Digital', 'Oakley', 'Invicta', 'Tommy Hilfiger',
@@ -4414,6 +4550,7 @@ const FILTER_OPTIONS = {
 
 function renderFilterGroup(containerId, key, options) {
   const container = document.getElementById(containerId);
+  if (!container) return;
   container.innerHTML = '';
   options.forEach(opt => {
     const count = CATALOG.filter(p => {
@@ -4422,7 +4559,10 @@ function renderFilterGroup(containerId, key, options) {
       if (key === 'gender') {
         if (opt === 'Hombre') return p.gender === 'Hombre' || p.gender === 'Unisex';
         if (opt === 'Mujer') return p.gender === 'Mujer' || p.gender === 'Unisex';
-        return p.gender === 'Unisex';
+        return p.gender === opt;
+      }
+      if (key === 'setType') {
+        return matchesSetFilter(p, opt);
       }
       if (key === 'color') {
         return Array.isArray(p.colors) ? p.colors.includes(opt) : p.color === opt;
@@ -4444,7 +4584,7 @@ function renderFilterGroup(containerId, key, options) {
     btn.className = `w-full flex items-center justify-between px-gutter-sm py-2 rounded text-left font-label text-body-md transition-colors ${
       isSelected ? 'bg-primary text-on-primary font-bold' : 'text-on-surface font-medium hover:bg-surface-container'
     }`;
-    const labelText = (opt === 'Todos' && key === 'category') ? 'Todos los productos' : (opt === 'Todos' && key === 'price') ? 'Todos los precios' : (opt === 'Todas' && key === 'brand') ? 'Todas las marcas' : (opt === 'Todos' && key === 'color') ? 'Todos los colores' : opt;
+    const labelText = (opt === 'Todos' && key === 'category') ? 'Todos los productos' : (opt === 'Todos' && key === 'price') ? 'Todos los precios' : (opt === 'Todas' && key === 'brand') ? 'Todas las marcas' : (opt === 'Todos' && key === 'color') ? 'Todos los colores' : (opt === 'Todos' && key === 'setType') ? 'Todos (con y sin set)' : (opt === 'Pareja' && key === 'gender') ? 'Pareja (Dúo)' : opt;
     const swatchHex = key === 'color' ? COLOR_SWATCHES[opt] : null;
     const swatchHtml = swatchHex ? `<span class="inline-block w-3 h-3 rounded-full shrink-0 border ${isSelected ? 'border-on-primary/70' : 'border-outline-variant'}" style="background:${swatchHex}"></span>` : '';
     btn.innerHTML = `<span class="inline-flex items-center gap-2 truncate pr-2">${swatchHtml}<span class="truncate">${labelText}</span></span><span class="font-mono text-label-md font-semibold tabular-nums opacity-85">${count}</span>`;
@@ -4462,7 +4602,7 @@ function applyFilter(key, value) {
   if (filtered.length === 0) {
     // Auto-relajación inteligente: conservar el filtro recién elegido y relajar conflictos secundarios
     const relaxed = [];
-    ['detail', 'strap', 'style', 'line', 'color', 'price', 'intention'].forEach(k => {
+    ['detail', 'strap', 'style', 'line', 'setType', 'color', 'price', 'intention'].forEach(k => {
       if (k !== key && state[k] !== 'Todos' && state[k] !== null) {
         state[k] = k === 'intention' ? null : 'Todos';
         relaxed.push(k);
@@ -4708,6 +4848,7 @@ function renderSaleSlide(animate) {
   if (!container) return;
   const allSale = getAllSaleItems();
   if (allSale.length === 0) {
+    if (counterEl) counterEl.textContent = '0 / 0';
     container.innerHTML = '';
     return;
   }
@@ -4722,23 +4863,37 @@ function renderSaleSlide(animate) {
     if (counterEl) counterEl.textContent = `${safeIdx + 1} / ${totalItems}`;
     container.innerHTML = `
       <article class="bg-surface-container-lowest border-2 border-secondary/35 hover:border-secondary transition-colors rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-sm">
-        <div class="md:col-span-5 relative aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-surface-container-low border-b md:border-b-0 md:border-r border-outline-variant overflow-hidden group cursor-pointer" onclick="openQuickView(${p.id})">
+        <div class="md:col-span-5 relative aspect-[4/3] md:aspect-auto md:h-[310px] lg:h-[320px] bg-surface-container-low border-b md:border-b-0 md:border-r border-outline-variant overflow-hidden group cursor-pointer" onclick="openQuickView(${p.id})">
           <img src="${p.views[0].src}" data-fallback="${p.views[0].src}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback)this.src=this.dataset.fallback" alt="${p.name}" class="w-full h-full object-cover ${p.views[0].cls} group-hover:scale-105 transition-transform duration-surface-enter">
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-secondary text-on-secondary font-label text-label-sm font-bold tracking-wider">SALE</span>
-          <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-sm bg-surface-container-lowest/95 border border-outline-variant font-label text-[11px] text-secondary font-semibold">${sc.badge} en bodega</span>
+          <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-sm bg-surface-container-lowest/95 border border-outline-variant font-label text-[11px] text-secondary font-semibold">${sc.badge} disponibles</span>
           <span id="sale-live-${p.id}" class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/95 text-on-secondary font-mono text-[10px] font-bold tracking-wide shadow-sm tabular-nums transition-transform duration-300"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container animate-pulse"></span><span class="live-num">${md.viewers} viendo</span></span>
         </div>
-        <div class="md:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
-          <div class="flex flex-col gap-gutter-xs">
+        <div class="md:col-span-7 p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-3">
+          <div class="flex flex-col gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-mono-sm text-tertiary font-semibold tabular-nums">${p.ref}</span>
               <span class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-[10px] font-semibold uppercase tracking-wider">${p.brand} · ${p.gender}</span>
             </div>
-            <h3 class="font-headline text-headline-md text-on-surface leading-snug mt-1">
+            <h3 class="font-headline text-headline-md text-on-surface leading-snug">
               <a href="../detalle-producto/DetalleProducto.html?ref=${encodeURIComponent(p.ref)}" onclick="event.preventDefault(); openQuickView(${p.id})" class="hover:text-primary transition-colors">${p.name}</a>
             </h3>
-            <p class="font-body text-body-md text-on-surface-variant">${p.description}</p>
-            <div class="flex flex-wrap items-center gap-2 pt-1">
+            <p class="font-body text-body-sm lg:text-body-md text-on-surface-variant line-clamp-2">${p.description}</p>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="rounded-md bg-surface-container-low border border-outline-variant/80 px-2.5 py-1.5">
+                <span class="block font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Categoría</span>
+                <span class="block font-label text-xs font-semibold text-on-surface truncate">${p.category} · ${p.line || 'AAA'}</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low border border-outline-variant/80 px-2.5 py-1.5">
+                <span class="block font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Acabado</span>
+                <span class="block font-label text-xs font-semibold text-on-surface truncate">${p.colorRaw || p.color}</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low border border-outline-variant/80 px-2.5 py-1.5">
+                <span class="block font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Respaldo</span>
+                <span class="block font-label text-xs font-semibold text-primary truncate">Garantía 6 meses</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary/10 text-primary font-label text-[11px] font-semibold">
                 <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_shipping</span>
                 Domicilio 1–2 días hábiles en Bogotá ($0 adicional)
@@ -4749,7 +4904,7 @@ function renderSaleSlide(animate) {
             </div>
           </div>
 
-          <footer class="pt-gutter-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <footer class="pt-3 border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex flex-col">
               <div class="flex items-center gap-2">
                 ${p.comparePrice ? `<span class="font-mono text-body-sm text-on-surface-variant line-through tabular-nums">${formatCOP(p.comparePrice)}</span>` : ''}
@@ -4808,6 +4963,7 @@ function resetAllFilters() {
   state.search = '';
   state.category = 'Todos';
   state.gender = 'Todos';
+  state.setType = 'Todos';
   state.brand = 'Todas';
   state.color = 'Todos';
   state.price = 'Todos';
@@ -4862,7 +5018,8 @@ function renderActiveChips() {
   const chips = [];
   if (state.search) chips.push({ key: 'search', label: `Búsqueda: "${state.search}"` });
   if (state.category !== 'Todos') chips.push({ key: 'category', label: `Categoría: ${state.category}` });
-  if (state.gender !== 'Todos') chips.push({ key: 'gender', label: `Para: ${state.gender}` });
+  if (state.gender !== 'Todos') chips.push({ key: 'gender', label: `Para: ${state.gender === 'Pareja' ? 'Pareja (Dúo)' : state.gender}` });
+  if (state.setType !== 'Todos') chips.push({ key: 'setType', label: `Set: ${state.setType}` });
   if (state.brand !== 'Todas') chips.push({ key: 'brand', label: `Marca: ${state.brand}` });
   if (state.color !== 'Todos') chips.push({ key: 'color', label: `Color: ${state.color}` });
   if (state.price !== 'Todos') chips.push({ key: 'price', label: `Precio: ${state.price}` });
@@ -4948,8 +5105,12 @@ function renderGrid() {
       </div>
       <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 min-w-0"><span class="font-mono text-mono-sm text-tertiary tabular-nums">${p.ref}</span><span class="px-1.5 py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-[10px] font-semibold uppercase tracking-wider">${p.gender}</span></div>
-          ${sc.urgent ? `<span class="font-label text-[11px] ${p.isSale ? 'text-secondary font-semibold' : 'text-tertiary font-medium'}">${sc.badge}</span>` : ''}
+          <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+            <span class="font-mono text-mono-sm text-tertiary tabular-nums">${p.ref}</span>
+            <span class="px-1.5 py-0.5 rounded-sm ${p.gender === 'Pareja' ? 'bg-secondary-container text-secondary font-bold' : 'bg-surface-container text-on-surface-variant font-semibold'} font-label text-[10px] uppercase tracking-wider">${p.gender === 'Pareja' ? 'Pareja · 2 relojes' : p.gender}</span>
+            ${p.setLabel ? `<span class="px-1.5 py-0.5 rounded-sm bg-tertiary-container text-on-tertiary-container font-label text-[10px] font-bold tracking-wide">${p.setLabel}</span>` : ''}
+          </div>
+          ${sc.urgent ? `<span class="font-label text-[11px] shrink-0 ${p.isSale ? 'text-secondary font-semibold' : 'text-tertiary font-medium'}">${sc.badge}</span>` : ''}
         </div>
         <h3 class="font-headline text-title-md text-on-surface leading-snug">
           <a href="../detalle-producto/DetalleProducto.html?ref=${encodeURIComponent(p.ref)}" onclick="event.preventDefault(); openQuickView(${p.id})" class="hover:text-secondary transition-colors">${p.name}</a>
@@ -5002,6 +5163,7 @@ function switchCardView(e, id, viewIdx) {
 }
 
 function getModelGroupKey(p) {
+  if (p && p.modelGroup) return p.modelGroup;
   const name = (p.name || '').toUpperCase().trim();
   if (name.includes(' · ')) {
     return `${p.category}|${p.gender}|${name.split(' · ')[0].trim()}`;
@@ -5132,6 +5294,7 @@ function getVolumeDiscountRate(totalQty) {
 function renderAll() {
   renderFilterGroup('filter-category', 'category', FILTER_OPTIONS.category);
   renderFilterGroup('filter-gender', 'gender', FILTER_OPTIONS.gender);
+  renderFilterGroup('filter-set', 'setType', FILTER_OPTIONS.setType);
   renderFilterGroup('filter-brand', 'brand', FILTER_OPTIONS.brand);
   renderFilterGroup('filter-color', 'color', FILTER_OPTIONS.color);
   renderFilterGroup('filter-price', 'price', FILTER_OPTIONS.price);
@@ -5231,13 +5394,45 @@ function openQuickView(id) {
     if (qvBoxDesc) qvBoxDesc.textContent = 'Incluye caja genérica. Activa esta opción si prefieres presentación en Caja de Lujo (+$10.000 adicionales).';
   }
 
+  const hasSet = p.setType && p.setType !== 'none';
+  const canSetAddon = Boolean(hasSet && p.setExtraPrice > 0 && !p.setIncluded);
+  const qvSetInfo = document.getElementById('qv-set-info');
+  const qvSetTitle = document.getElementById('qv-set-title');
+  const qvSetBadge = document.getElementById('qv-set-badge');
+  const qvSetDesc = document.getElementById('qv-set-desc');
+  const qvSetWrap = document.getElementById('qv-set-addon-wrap');
+  const qvSetChk = document.getElementById('qv-set-addon-chk');
+  const qvSetAddonTitle = document.getElementById('qv-set-addon-title');
+  const qvSetAddonPrice = document.getElementById('qv-set-addon-price');
+  if (qvSetInfo) {
+    qvSetInfo.hidden = !hasSet;
+    if (hasSet) {
+      if (qvSetTitle) qvSetTitle.textContent = p.setIncluded ? 'Set completo incluido' : (p.setLabel || 'Opción de Set disponible');
+      if (qvSetBadge) qvSetBadge.textContent = p.setIncluded ? 'Incluido' : 'Opcional';
+      if (qvSetDesc) qvSetDesc.textContent = p.setIncluded
+        ? `Esta referencia ya incluye ${p.setContents} en el precio publicado.`
+        : `Disponible como ${p.setContents}. Puedes llevar solo el reloj o sumar los accesorios opcionales abajo.`;
+      if (qvSetWrap && qvSetChk) {
+        qvSetWrap.hidden = !canSetAddon;
+        qvSetChk.checked = false;
+        if (qvSetAddonTitle) qvSetAddonTitle.textContent = `Agregar ${p.setContents} (+${formatCOP(p.setExtraPrice)})`;
+        if (qvSetAddonPrice) qvSetAddonPrice.textContent = `+${formatCOP(p.setExtraPrice)}`;
+      }
+    } else if (qvSetChk) {
+      qvSetChk.checked = false;
+    }
+  }
+
   const updateQvPriceDisplay = () => {
-    const extra = (canBoxUpgrade && qvBoxChk && qvBoxChk.checked) ? 10000 : 0;
-    document.getElementById('qv-price').textContent = formatCOP(p.price + extra);
-    const boxTxt = extra > 0 ? 'Caja de Lujo incluida (+$10.000)' : qvBoxSplit;
-    document.getElementById('qv-split').innerHTML = `<span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">inventory_2</span><span>${boxTxt} · Domicilio 1–2 días hábiles en Bogotá ($0 adicional)</span>`;
+    const boxExtra = (canBoxUpgrade && qvBoxChk && qvBoxChk.checked) ? 10000 : 0;
+    const setExtra = (canSetAddon && qvSetChk && qvSetChk.checked) ? p.setExtraPrice : 0;
+    document.getElementById('qv-price').textContent = formatCOP(p.price + boxExtra + setExtra);
+    const parts = [boxExtra > 0 ? 'Caja de Lujo (+$10.000)' : qvBoxSplit];
+    if (setExtra > 0) parts.push(`${p.setContents} (+${formatCOP(setExtra)})`);
+    document.getElementById('qv-split').innerHTML = `<span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">inventory_2</span><span>${parts.join(' · ')} · Domicilio 1–2 días hábiles en Bogotá ($0 adicional)</span>`;
   };
   if (qvBoxChk) qvBoxChk.onchange = updateQvPriceDisplay;
+  if (qvSetChk) qvSetChk.onchange = updateQvPriceDisplay;
   updateQvPriceDisplay();
   const qvTags = document.getElementById('qv-tags');
   if (qvTags) qvTags.textContent = getEditorialTags(p);
@@ -5288,7 +5483,8 @@ function openQuickView(id) {
 
   document.getElementById('qv-add-btn').onclick = () => {
     const withBox = Boolean(canBoxUpgrade && qvBoxChk && qvBoxChk.checked);
-    addToCart(p.id, withBox);
+    const withSetAddon = Boolean(canSetAddon && qvSetChk && qvSetChk.checked);
+    addToCart(p.id, withBox, withSetAddon);
     closeQuickView();
   };
   const qvShareUrl = getProductShareUrl(p.ref);
@@ -5468,15 +5664,20 @@ function canItemBoxUpgrade(p) {
   return p.brand === 'Q&Q' || !ORIG_WATCH_BRANDS_WA.has(p.brand);
 }
 
-function addToCart(id, boxUpgrade = false) {
+function canItemSetAddon(p) {
+  return Boolean(p && p.setType && p.setType !== 'none' && Number(p.setExtraPrice) > 0 && !p.setIncluded);
+}
+
+function addToCart(id, boxUpgrade = false, setAddon = false) {
   const p = CATALOG.find(x => x.id === id);
   if (!p) return;
   const withBox = Boolean(boxUpgrade && canItemBoxUpgrade(p));
-  const existing = state.cart.find(item => item.id === id && Boolean(item.boxUpgrade) === withBox);
+  const withSet = Boolean(setAddon && canItemSetAddon(p));
+  const existing = state.cart.find(item => item.id === id && Boolean(item.boxUpgrade) === withBox && Boolean(item.setAddon) === withSet);
   if (existing) {
     existing.qty += 1;
   } else {
-    state.cart.push({ id: p.id, qty: 1, ...(withBox ? { boxUpgrade: true } : {}) });
+    state.cart.push({ id: p.id, qty: 1, ...(withBox ? { boxUpgrade: true } : {}), ...(withSet ? { setAddon: true } : {}) });
   }
   if (typeof trackVerticeEvent === 'function') trackVerticeEvent('carts', { ref: p.ref });
   saveCart();
@@ -5484,9 +5685,10 @@ function addToCart(id, boxUpgrade = false) {
   openCartDrawer();
 }
 
-function updateQty(id, delta, boxUpgrade = false) {
+function updateQty(id, delta, boxUpgrade = false, setAddon = false) {
   const withBox = Boolean(boxUpgrade);
-  const item = state.cart.find(x => x.id === id && Boolean(x.boxUpgrade) === withBox) || state.cart.find(x => x.id === id);
+  const withSet = Boolean(setAddon);
+  const item = state.cart.find(x => x.id === id && Boolean(x.boxUpgrade) === withBox && Boolean(x.setAddon) === withSet) || state.cart.find(x => x.id === id);
   if (!item) return;
   item.qty += delta;
   if (item.qty <= 0) state.cart = state.cart.filter(x => x !== item);
@@ -5494,17 +5696,37 @@ function updateQty(id, delta, boxUpgrade = false) {
   renderCart();
 }
 
-function toggleBoxUpgrade(id, currentBox) {
+function toggleBoxUpgrade(id, currentBox, currentSet = false) {
   const withBox = Boolean(currentBox);
-  const item = state.cart.find(x => x.id === id && Boolean(x.boxUpgrade) === withBox);
+  const withSet = Boolean(currentSet);
+  const item = state.cart.find(x => x.id === id && Boolean(x.boxUpgrade) === withBox && Boolean(x.setAddon) === withSet)
+    || state.cart.find(x => x.id === id && Boolean(x.boxUpgrade) === withBox);
   if (!item) return;
   const nextBox = !withBox;
-  const sibling = state.cart.find(x => x !== item && x.id === id && Boolean(x.boxUpgrade) === nextBox);
+  const sibling = state.cart.find(x => x !== item && x.id === id && Boolean(x.boxUpgrade) === nextBox && Boolean(x.setAddon) === Boolean(item.setAddon));
   if (sibling) {
     sibling.qty += item.qty;
     state.cart = state.cart.filter(x => x !== item);
   } else {
     item.boxUpgrade = nextBox;
+  }
+  saveCart();
+  renderCart();
+}
+
+function toggleSetAddon(id, currentBox = false, currentSet = false) {
+  const withBox = Boolean(currentBox);
+  const withSet = Boolean(currentSet);
+  const item = state.cart.find(x => x.id === id && Boolean(x.boxUpgrade) === withBox && Boolean(x.setAddon) === withSet)
+    || state.cart.find(x => x.id === id && Boolean(x.setAddon) === withSet);
+  if (!item) return;
+  const nextSet = !withSet;
+  const sibling = state.cart.find(x => x !== item && x.id === id && Boolean(x.boxUpgrade) === Boolean(item.boxUpgrade) && Boolean(x.setAddon) === nextSet);
+  if (sibling) {
+    sibling.qty += item.qty;
+    state.cart = state.cart.filter(x => x !== item);
+  } else {
+    item.setAddon = nextSet;
   }
   saveCart();
   renderCart();
@@ -5605,8 +5827,11 @@ function renderCart() {
       if (!p) return '';
       const eligibleBox = canItemBoxUpgrade(p);
       const hasBox = eligibleBox && Boolean(item.boxUpgrade);
-      const unitP = p.price + (hasBox ? BRAND_BOX_EXTRA : 0);
+      const eligibleSet = canItemSetAddon(p);
+      const hasSetAddon = eligibleSet && Boolean(item.setAddon);
+      const unitP = p.price + (hasBox ? BRAND_BOX_EXTRA : 0) + (hasSetAddon ? p.setExtraPrice : 0);
       const boxLabel = 'Caja de Lujo (+$10.000 c/u)';
+      const setLabelTxt = eligibleSet ? `Agregar ${p.setContents} (+${formatCOP(p.setExtraPrice)} c/u)` : '';
       return `
         <div class="border border-outline-variant rounded-md p-gutter-sm bg-surface-container-lowest space-y-2">
           <div class="flex items-center gap-gutter-sm">
@@ -5618,19 +5843,31 @@ function renderCart() {
                 ${p.comparePrice ? `<span class="font-mono text-[11px] text-on-surface-variant line-through tabular-nums">${formatCOP(p.comparePrice)}</span>` : ''}
                 <span class="font-body text-body-sm font-semibold text-secondary tabular-nums">${formatCOP(unitP)}</span>
                 ${hasBox ? `<span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label text-[10px] font-semibold">+Caja de Lujo</span>` : ''}
+                ${hasSetAddon ? `<span class="px-1.5 py-0.5 rounded bg-secondary-container text-secondary font-label text-[10px] font-semibold">+Set</span>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="updateQty(${p.id}, -1, ${hasBox})" class="w-7 h-7 rounded border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">-</button>
+              <button type="button" onclick="updateQty(${p.id}, -1, ${hasBox}, ${hasSetAddon})" class="w-7 h-7 rounded border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">-</button>
               <span class="w-6 text-center font-mono text-mono-sm tabular-nums">${item.qty}</span>
-              <button type="button" onclick="updateQty(${p.id}, 1, ${hasBox})" class="w-7 h-7 rounded border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">+</button>
+              <button type="button" onclick="updateQty(${p.id}, 1, ${hasBox}, ${hasSetAddon})" class="w-7 h-7 rounded border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container">+</button>
             </div>
           </div>
           ${eligibleBox ? `
             <label class="flex items-center gap-2 pt-1.5 border-t border-outline-variant/60 cursor-pointer select-none">
-              <input type="checkbox" ${hasBox ? 'checked' : ''} onchange="toggleBoxUpgrade(${p.id}, ${hasBox})" class="w-3.5 h-3.5 accent-primary rounded border-outline-variant cursor-pointer">
+              <input type="checkbox" ${hasBox ? 'checked' : ''} onchange="toggleBoxUpgrade(${p.id}, ${hasBox}, ${hasSetAddon})" class="w-3.5 h-3.5 accent-primary rounded border-outline-variant cursor-pointer">
               <span class="font-body text-[11px] text-on-surface-variant">${boxLabel}</span>
             </label>
+          ` : ''}
+          ${eligibleSet ? `
+            <label class="flex items-center gap-2 pt-1.5 border-t border-outline-variant/60 cursor-pointer select-none">
+              <input type="checkbox" ${hasSetAddon ? 'checked' : ''} onchange="toggleSetAddon(${p.id}, ${hasBox}, ${hasSetAddon})" class="w-3.5 h-3.5 accent-secondary rounded border-outline-variant cursor-pointer">
+              <span class="font-body text-[11px] text-on-surface-variant">${setLabelTxt}</span>
+            </label>
+          ` : ''}
+          ${(p.setIncluded || hasSetAddon) ? `
+            <p class="font-body text-[10.5px] text-on-surface-variant leading-snug pt-1 border-t border-outline-variant/40">
+              <strong class="text-on-surface font-semibold">Set (bisutería fina, no oro ni plata):</strong> Evitar agua, perfumes y humedad para conservar su acabado.
+            </p>
           ` : ''}
         </div>
       `;
@@ -5764,15 +6001,23 @@ function getCartTotals() {
     return s + (p && item.boxUpgrade && canItemBoxUpgrade(p) ? item.qty : 0);
   }, 0);
   const luxuryBoxTotal = luxuryBoxCount * BRAND_BOX_EXTRA;
+  const setAddonCount = state.cart.reduce((s, item) => {
+    const p = CATALOG.find(x => x.id === item.id);
+    return s + (p && item.setAddon && canItemSetAddon(p) ? item.qty : 0);
+  }, 0);
+  const setAddonTotal = state.cart.reduce((s, item) => {
+    const p = CATALOG.find(x => x.id === item.id);
+    return s + (p && item.setAddon && canItemSetAddon(p) ? p.setExtraPrice * item.qty : 0);
+  }, 0);
   const discountRate = getVolumeDiscountRate(totalQty);
   const discountPct = Math.round(discountRate * 100);
   const discountAmount = Math.round(subtotal * discountRate);
-  const total = Math.max(0, subtotal - discountAmount) + luxuryBoxTotal;
+  const total = Math.max(0, subtotal - discountAmount) + luxuryBoxTotal + setAddonTotal;
   const mode = selectedPayMode === '50' ? '50' : '100';
   const method = selectedPayMethod;
   const upfront = mode === '50' ? Math.round(total * 0.5) : total;
   const cod = Math.max(0, total - upfront);
-  return { totalQty, subtotal, discountRate, discountPct, discountAmount, luxuryBoxCount, luxuryBoxTotal, total, mode, method, upfront, cod };
+  return { totalQty, subtotal, discountRate, discountPct, discountAmount, luxuryBoxCount, luxuryBoxTotal, setAddonCount, setAddonTotal, total, mode, method, upfront, cod };
 }
 
 function updateFloatingBenefitBanner(totalQty, discountAmount) {
@@ -5821,7 +6066,7 @@ function handleFloatingBenefitClick() {
 }
 
 function updateCartSummary() {
-  const { totalQty, subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, total, mode, method, upfront, cod } = getCartTotals();
+  const { totalQty, subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, setAddonCount, setAddonTotal, total, mode, method, upfront, cod } = getCartTotals();
 
   const tierName = totalQty >= 4 ? 'Beneficio VIP' : totalQty === 3 ? 'Beneficio Plus' : totalQty === 2 ? 'Precio Combo' : 'Sin activar';
   const discountPill = document.getElementById('cart-discount-pill');
@@ -5875,20 +6120,25 @@ function updateCartSummary() {
   const hasDiscount = discountAmount > 0;
   const tierLabel = totalQty >= 4 ? 'Beneficio VIP aplicado' : totalQty === 3 ? 'Beneficio Plus aplicado' : 'Precio Combo aplicado';
   const hasBox = luxuryBoxTotal > 0;
+  const hasSetAddon = setAddonTotal > 0;
   const s1SubRow = document.getElementById('step1-subtotal-row');
   const s1DiscRow = document.getElementById('step1-discount-row');
   const s1BoxRow = document.getElementById('step1-box-row');
-  if (s1SubRow) s1SubRow.hidden = !(hasDiscount || hasBox);
+  const s1SetRow = document.getElementById('step1-set-row');
+  if (s1SubRow) s1SubRow.hidden = !(hasDiscount || hasBox || hasSetAddon);
   if (s1DiscRow) s1DiscRow.hidden = !hasDiscount;
   if (s1BoxRow) s1BoxRow.hidden = !hasBox;
+  if (s1SetRow) s1SetRow.hidden = !hasSetAddon;
   const s1Sub = document.getElementById('step1-subtotal');
   const s1DiscLbl = document.getElementById('step1-discount-label');
   const s1Disc = document.getElementById('step1-discount');
   const s1Box = document.getElementById('step1-box-total');
+  const s1Set = document.getElementById('step1-set-total');
   if (s1Sub) s1Sub.textContent = formatCOP(subtotal);
   if (s1DiscLbl) s1DiscLbl.textContent = tierLabel;
   if (s1Disc) s1Disc.textContent = `-${formatCOP(discountAmount)}`;
   if (s1Box) s1Box.textContent = `+${formatCOP(luxuryBoxTotal)}`;
+  if (s1Set) s1Set.textContent = `+${formatCOP(setAddonTotal)}`;
 
   const s1 = document.getElementById('step1-total');
   if (s1) s1.textContent = formatCOP(total);
@@ -5896,17 +6146,21 @@ function updateCartSummary() {
   const sumSubRow = document.getElementById('summary-subtotal-row');
   const sumDiscRow = document.getElementById('summary-discount-row');
   const sumBoxRow = document.getElementById('summary-box-row');
-  if (sumSubRow) sumSubRow.hidden = !(hasDiscount || hasBox);
+  const sumSetRow = document.getElementById('summary-set-row');
+  if (sumSubRow) sumSubRow.hidden = !(hasDiscount || hasBox || hasSetAddon);
   if (sumDiscRow) sumDiscRow.hidden = !hasDiscount;
   if (sumBoxRow) sumBoxRow.hidden = !hasBox;
+  if (sumSetRow) sumSetRow.hidden = !hasSetAddon;
   const sumSub = document.getElementById('summary-subtotal');
   const sumDiscLbl = document.getElementById('summary-discount-label');
   const sumDisc = document.getElementById('summary-discount');
   const sumBox = document.getElementById('summary-box-total');
+  const sumSet = document.getElementById('summary-set-total');
   if (sumSub) sumSub.textContent = formatCOP(subtotal);
   if (sumDiscLbl) sumDiscLbl.textContent = tierLabel;
   if (sumDisc) sumDisc.textContent = `-${formatCOP(discountAmount)}`;
   if (sumBox) sumBox.textContent = `+${formatCOP(luxuryBoxTotal)}`;
+  if (sumSet) sumSet.textContent = `+${formatCOP(setAddonTotal)}`;
 
   document.getElementById('summary-total').textContent = formatCOP(total);
   const upLabelEl = document.getElementById('summary-upfront-label');
@@ -5920,20 +6174,20 @@ function updateCartSummary() {
   const isLink = method.toLowerCase().includes('link');
   document.getElementById('process-note').textContent = mode === '50'
     ? (isLink
-        ? '1. Confirmamos disponibilidad por WhatsApp → 2. Abonas 50% con link seguro → 3. Cancelas el 50% restante en la entrega (sin el 100% cancelado no se entrega).'
-        : `1. Confirmamos disponibilidad por WhatsApp → 2. Abonas 50% vía ${method} → 3. Cancelas el 50% restante en la entrega (sin el 100% cancelado no se entrega).`)
+        ? '1. Confirmamos disponibilidad por WhatsApp → 2. Reservas con el 50% vía link seguro → 3. Completas el 50% restante al recibir tu pedido.'
+        : `1. Confirmamos disponibilidad por WhatsApp → 2. Reservas con el 50% vía ${method} → 3. Completas el 50% restante al recibir tu pedido.`)
     : (isLink
-        ? '1. Confirmamos disponibilidad por WhatsApp → 2. Pagas el 100% con link seguro. No se entrega producto sin estar cancelado al 100%.'
-        : `1. Confirmamos disponibilidad por WhatsApp → 2. Pagas el 100% vía ${method}. No se entrega producto sin estar cancelado al 100%.`);
+        ? '1. Confirmamos disponibilidad por WhatsApp → 2. Pagas el 100% con link seguro para despacho prioritario.'
+        : `1. Confirmamos disponibilidad por WhatsApp → 2. Pagas el 100% vía ${method} para despacho prioritario.`);
   const flowStep5 = document.getElementById('step3-flow-step5');
   if (flowStep5) {
     flowStep5.innerHTML = mode === '50'
-      ? `<strong>5. Entrega:</strong> cancelas el 50% restante (${formatCOP(cod)}) al recibir para completar el 100% y recibir tu pedido.`
+      ? `<strong>5. Entrega:</strong> completas el 50% restante (${formatCOP(cod)}) al recibir para completar el 100% y recibir tu pedido.`
       : '<strong>5. Entrega:</strong> recibes tu pedido 100% pagado con caja incluida ($0 pendiente).';
   }
   const discTxt = hasDiscount ? ` Subtotal: ${formatCOP(subtotal)} · ${tierLabel}: -${formatCOP(discountAmount)}.` : '';
   const boxTxt = hasBox ? ` Caja de Lujo adicional: +${formatCOP(luxuryBoxTotal)}.` : '';
-  const modeTxt = mode === '50' ? '50% al confirmar pedido + 50% en la entrega (no se entrega sin cancelar el 100%)' : '100% al confirmar disponibilidad';
+  const modeTxt = mode === '50' ? '50% al reservar + 50% al recibir (completando el 100% en la entrega)' : '100% al confirmar disponibilidad';
   document.getElementById('breakdown-detail').textContent = `Modalidad: ${modeTxt}.${discTxt}${boxTxt} Total con caja y domicilio (1–2 días hábiles) en Bogotá: ${formatCOP(total)}. Pago al confirmar: ${formatCOP(upfront)} por ${method}. Saldo en la entrega: ${formatCOP(cod)}.`;
 
   updateFloatingBenefitBanner(totalQty, discountAmount);
@@ -6108,14 +6362,19 @@ function getProductCareWaInfo(p) {
 function buildCartCareWaBlock(cartItems) {
   const seen = new Set();
   const sections = [];
+  let hasSetPiece = false;
   cartItems.forEach(i => {
     const p = CATALOG.find(x => x.id === i.id);
     if (!p) return;
+    if (p.setIncluded || (i.setAddon && canItemSetAddon(p))) hasSetPiece = true;
     const care = getProductCareWaInfo(p);
     if (seen.has(care.key)) return;
     seen.add(care.key);
     sections.push(`${care.lead}\n• ${care.bullets.join('\n• ')}`);
   });
+  if (hasSetPiece) {
+    sections.push(`Accesorios del set (bisutería fina):\n• Las piezas complementarias (pulsera y/o anillo) son de bisutería fina (no son oro ni plata).\n• Para conservar su color y acabado, evita el contacto con agua, perfumes, cremas, sudor excesivo o fricción directa; límpialas en seco con un paño suave y guárdalas por separado.`);
+  }
   return sections.length ? `\n\n*Resistencia al agua y recomendaciones de uso:*\n${sections.join('\n\n')}` : '';
 }
 
@@ -6124,17 +6383,19 @@ function confirmWhatsAppAvailability() {
     alert('Agrega al menos una pieza al carrito para confirmar disponibilidad por WhatsApp.');
     return;
   }
-  const { totalQty, subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, total } = getCartTotals();
-  recordQuickWhatsAppOrder({ subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, total, totalQty });
+  const { totalQty, subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, setAddonCount, setAddonTotal, total } = getCartTotals();
+  recordQuickWhatsAppOrder({ subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, setAddonCount, setAddonTotal, total, totalQty });
   const lines = state.cart.map(i => {
     const p = CATALOG.find(x => x.id === i.id);
     if (!p) return '';
     const care = getProductCareWaInfo(p);
     const imgUrl = getProductShareImageUrl(p);
     const hasBox = Boolean(i.boxUpgrade && canItemBoxUpgrade(p));
-    const unitP = p.price + (hasBox ? BRAND_BOX_EXTRA : 0);
+    const hasSetAddon = Boolean(i.setAddon && canItemSetAddon(p));
+    const unitP = p.price + (hasBox ? BRAND_BOX_EXTRA : 0) + (hasSetAddon ? p.setExtraPrice : 0);
     const boxNote = hasBox ? ' + Caja de Lujo (+$10.000 c/u)' : '';
-    return `- ${i.qty}x ${p.name} (${p.ref})${boxNote} — ${formatCOP(unitP * i.qty)} · _${care.waterShort}_${imgUrl ? `\n  Foto: ${imgUrl}` : ''}`;
+    const setNote = hasSetAddon ? ` + ${p.setContents} (+${formatCOP(p.setExtraPrice)} c/u)` : '';
+    return `- ${i.qty}x ${p.name} (${p.ref})${boxNote}${setNote} — ${formatCOP(unitP * i.qty)} · _${care.waterShort}_${imgUrl ? `\n  Foto: ${imgUrl}` : ''}`;
   }).filter(Boolean).join('\n');
   const careBlock = buildCartCareWaBlock(state.cart);
   const tierLabel = totalQty >= 4 ? 'Beneficio VIP aplicado' : totalQty === 3 ? 'Beneficio Nivel Plus' : 'Beneficio Nivel Combo';
@@ -6142,7 +6403,8 @@ function confirmWhatsAppAvailability() {
     ? `Subtotal piezas: ${formatCOP(subtotal)}\n${tierLabel}: -${formatCOP(discountAmount)}\n`
     : '';
   const boxSummaryLine = luxuryBoxTotal > 0 ? `Caja de Lujo adicional (${luxuryBoxCount}x): +${formatCOP(luxuryBoxTotal)}\n` : '';
-  const msg = `Hola VÉRTICE, quiero confirmar disponibilidad en Bogotá de:\n\n${lines}\n\n${discountLine}${boxSummaryLine}Total estimado (caja y envío $0): ${formatCOP(total)}${careBlock}\n\nQuedo atento(a) para definir entrega y pago.`;
+  const setSummaryLine = setAddonTotal > 0 ? `Set de accesorios opcional (${setAddonCount}x): +${formatCOP(setAddonTotal)}\n` : '';
+  const msg = `Hola VÉRTICE, quiero confirmar disponibilidad en Bogotá de:\n\n${lines}\n\n${discountLine}${boxSummaryLine}${setSummaryLine}Total estimado (caja y envío $0): ${formatCOP(total)}${careBlock}\n\nQuedo atento(a) para definir entrega y pago.`;
   window.open(`https://wa.me/573167829495?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 }
 
@@ -6497,15 +6759,17 @@ function confirmWhatsAppOrder() {
   const building = (document.getElementById('cust-building') && document.getElementById('cust-building').value.trim()) || 'N/A';
   const notes = (document.getElementById('cust-notes') && document.getElementById('cust-notes').value.trim()) || 'Sin indicaciones adicionales';
 
-  const { totalQty, subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, total, mode, method, upfront, cod } = getCartTotals();
+  const { totalQty, subtotal, discountAmount, luxuryBoxCount, luxuryBoxTotal, setAddonCount, setAddonTotal, total, mode, method, upfront, cod } = getCartTotals();
   const lines = state.cart.map(i => {
     const p = CATALOG.find(x => x.id === i.id);
     if (!p) return '';
     const imgUrl = getProductShareImageUrl(p);
     const hasBox = Boolean(i.boxUpgrade && canItemBoxUpgrade(p));
-    const unitP = p.price + (hasBox ? BRAND_BOX_EXTRA : 0);
+    const hasSetAddon = Boolean(i.setAddon && canItemSetAddon(p));
+    const unitP = p.price + (hasBox ? BRAND_BOX_EXTRA : 0) + (hasSetAddon ? p.setExtraPrice : 0);
     const boxNote = hasBox ? ' + Caja de Lujo (+$10.000 c/u)' : '';
-    return `- ${i.qty}x ${p.name} (${p.ref})${boxNote} — ${formatCOP(unitP * i.qty)}${imgUrl ? `\n  Foto: ${imgUrl}` : ''}`;
+    const setNote = hasSetAddon ? ` + ${p.setContents} (+${formatCOP(p.setExtraPrice)} c/u)` : '';
+    return `- ${i.qty}x ${p.name} (${p.ref})${boxNote}${setNote} — ${formatCOP(unitP * i.qty)}${imgUrl ? `\n  Foto: ${imgUrl}` : ''}`;
   }).filter(Boolean).join('\n');
 
   const tierLabel = totalQty >= 4 ? 'Beneficio VIP aplicado' : totalQty === 3 ? 'Beneficio Nivel Plus' : 'Beneficio Nivel Combo';
@@ -6513,16 +6777,17 @@ function confirmWhatsAppOrder() {
     ? `Subtotal piezas: ${formatCOP(subtotal)}\n${tierLabel}: -${formatCOP(discountAmount)}\n`
     : '';
   const boxSummaryLine = luxuryBoxTotal > 0 ? `Caja de Lujo adicional (${luxuryBoxCount}x): +${formatCOP(luxuryBoxTotal)}\n` : '';
+  const setSummaryLine = setAddonTotal > 0 ? `Set de accesorios opcional (${setAddonCount}x): +${formatCOP(setAddonTotal)}\n` : '';
   const isLink = method.toLowerCase().includes('link');
   const linkNotice = isLink ? `\n🔗 *SOLICITUD DE LINK DE PAGO:* Por favor envíame el link de pago por este chat para realizar el pago.` : '';
   const remainingNotice = mode === '50'
-    ? `50% al confirmar pedido (${formatCOP(upfront)}) + 50% en la entrega (${formatCOP(cod)}). *No se entrega producto sin estar cancelado al 100%.*`
+    ? `50% al reservar (${formatCOP(upfront)}) + 50% al recibir (${formatCOP(cod)}, completando el 100% en la entrega).`
     : `Pago 100% al confirmar disponibilidad (${formatCOP(upfront)} · $0 pendiente al recibir).`;
   const trackingSteps = mode === '50'
     ? `\n\n*Flujo de seguimiento por este chat:*\n1️⃣ Confirmación de disponibilidad.\n2️⃣ Envío de soporte del 50% (${formatCOP(upfront)}).\n3️⃣ Recibo confirmado y despacho en progreso.\n4️⃣ Aviso "En camino" para estar pendiente de recibir.\n5️⃣ Cancelación del 50% restante (${formatCOP(cod)}) en la entrega para completar el 100% antes de recibir.`
     : `\n\n*Flujo de seguimiento por este chat:*\n1️⃣ Confirmación de disponibilidad.\n2️⃣ Envío de soporte de pago 100% (${formatCOP(upfront)}).\n3️⃣ Recibo confirmado y despacho en progreso.\n4️⃣ Aviso "En camino" para estar pendiente de recibir.\n5️⃣ Entrega 100% pagada.`;
 
-  const msg = `Hola VÉRTICE, quiero confirmar disponibilidad:\n\n*Piezas:*\n${lines}\n\n*Resumen:*\n${discountLine}${boxSummaryLine}Total (caja y domicilio 1–2 días hábiles incluido): ${formatCOP(total)}\nModalidad: ${remainingNotice}\nMedio de pago: ${method}${linkNotice}\n\n*Datos de entrega:*\nNombre: ${name}\nTeléfono: ${phone}\nCiudad: ${city}\nLocalidad: ${loc}\nBarrio: ${barrio}\nDirección: ${addr}\nEdificio / Conjunto: ${building}\nIndicaciones: ${notes}${trackingSteps}`;
+  const msg = `Hola VÉRTICE, quiero confirmar disponibilidad:\n\n*Piezas:*\n${lines}\n\n*Resumen:*\n${discountLine}${boxSummaryLine}${setSummaryLine}Total (caja y domicilio 1–2 días hábiles incluido): ${formatCOP(total)}\nModalidad: ${remainingNotice}\nMedio de pago: ${method}${linkNotice}\n\n*Datos de entrega:*\nNombre: ${name}\nTeléfono: ${phone}\nCiudad: ${city}\nLocalidad: ${loc}\nBarrio: ${barrio}\nDirección: ${addr}\nEdificio / Conjunto: ${building}\nIndicaciones: ${notes}${trackingSteps}`;
 
   if (typeof trackVerticeEvent === 'function') {
     trackVerticeEvent('whatsapp', { total, mode, localidad: loc, items: totalQty });
@@ -6663,6 +6928,7 @@ function legacyCopyText(text) {
 function goHome(e) {
   if (e) e.preventDefault();
   closeQuickView();
+  if (typeof closeQuickCatalog === 'function') closeQuickCatalog();
   closeCartDrawer();
   closeMobileFilters();
   closeQuickGuide();
@@ -6708,7 +6974,7 @@ function copyWhatsAppGuide() {
     '2️⃣ *Arma tu Combo (beneficio automático):*',
     'Si llevas *2, 3 o 4+ piezas* en el mismo pedido (puedes combinar relojes y gafas), el carrito aplica tu beneficio exclusivo automáticamente (no acumulable con otros pedidos).',
     '',
-    '3️⃣ *Confirmamos disponibilidad antes de cobrar:*',
+    '3️⃣ *Validamos disponibilidad inmediata en bodega:*',
     'Escríbenos con tu(s) referencia(s) y estos datos de entrega para verificar stock real:',
     '   • Nombre completo',
     '   • Teléfono / WhatsApp',
@@ -6716,7 +6982,7 @@ function copyWhatsAppGuide() {
     '   • Barrio, Edificio/Conjunto y Dirección completa',
     '',
     '4️⃣ *Pago al confirmar disponibilidad (100% o 50% / 50%):*',
-    'No pagas nada hasta que te confirmemos disponibilidad. Elige *100% al confirmar* o *50% al confirmar pedido y 50% en la entrega* (no se entrega ningún producto sin estar cancelado al 100%).',
+    'No transfieres nada hasta que te confirmemos disponibilidad. Elige *100% al confirmar* o *50% al reservar y 50% al recibir* (completando el 100% en la entrega).',
     '   💳 *Medios:* Nequi, Llave Bre-B o Link de pago (PSE, tarjeta débito o crédito).',
     '',
     '5️⃣ *Entrega rápida y respaldo garantizado:*',
@@ -6786,7 +7052,7 @@ const BOGOTA_REVIEWS = [
   { loc: 'Colina Campestre', tag: 'Beneficio Plus', quote: '“Armamos pedido de 3 piezas entre mi hermano y yo para activar el beneficio del carrito. Llegó todo completo en 1 a 2 días hábiles.”', author: 'Mateo R.', ref: 'REF. HB-04' },
   { loc: 'Rosales', tag: 'Acabados AAA', quote: '“Soy exigente con los relojes y este Cartier Santos me sorprendió por el ajuste del pulso y el peso. Lo recomiendo totalmente.”', author: 'Ricardo S.', ref: 'REF. CT-EXEC-GLD' },
   { loc: 'Modelia', tag: 'Entrega 1–2 días hábiles', quote: '“Pedí unas gafas Miu Miu y un reloj dorado; la combinación quedó increíble y el servicio por WhatsApp fue súper rápido.”', author: 'Paula A.', ref: 'REF. MM-01' },
-  { loc: 'Hayuelos', tag: 'Cliente recurrente', quote: '“Es mi tercer pedido con VÉRTICE. Siempre confirman stock real antes de cobrar y cumplen con la entrega en 1 a 2 días hábiles.”', author: 'Cristian D.', ref: 'REF. DS-02' },
+  { loc: 'Hayuelos', tag: 'Cliente recurrente', quote: '“Es mi tercer pedido con VÉRTICE. Siempre verifican disponibilidad real antes de confirmar y cumplen con la entrega en 1 a 2 días hábiles.”', author: 'Cristian D.', ref: 'REF. DS-02' },
   { loc: 'Parque 93', tag: 'Presentación 10/10', quote: '“El empaque y el cuidado con el que envían cada referencia marcan la diferencia. Ideal si buscas un detalle elegante sin demoras.”', author: 'Natalia B.', ref: 'REF. RX-D02' }
 ];
 
@@ -6934,6 +7200,7 @@ function buildEffectiveCatalogRows() {
     }
     rows.unshift({
       ref: cleanRef,
+      modelGroup: it.modelGroup || '',
       category: isGafas ? 'Gafas' : 'Relojes',
       brand: it.brand || 'VÉRTICE',
       line: it.line || 'Réplica AAA',
@@ -6942,7 +7209,7 @@ function buildEffectiveCatalogRows() {
       comparePrice: 0,
       isSale: false,
       gender: it.gender || (isGafas ? 'Unisex' : 'Hombre'),
-      color: it.color || 'Negro / Oscuro',
+      color: it.color || 'Negro',
       style: it.style || (isGafas ? 'Moda / Monturas' : 'Ejecutivo / Clásico'),
       strap: it.strap || (isGafas ? 'Montura de gafas' : 'Pulso metálico / Malla'),
       detail: it.detail || 'Análogo / Calendario',
@@ -6976,9 +7243,13 @@ function syncDynamicSaleCounts() {
   const heroSaleLbl = document.getElementById('hero-sale-btn-label');
   if (heroSaleLbl) heroSaleLbl.textContent = `Ver los ${saleCount} productos SALE`;
   const saleBadge = document.getElementById('sale-section-badge');
-  if (saleBadge) saleBadge.textContent = `SALE · ${saleCount} PIEZAS`;
+  if (saleBadge) saleBadge.textContent = `FLASH SALE · ${saleCount} PIEZAS`;
   const saleDesc = document.getElementById('sale-section-desc');
-  if (saleDesc) saleDesc.textContent = `${saleCount} referencias seleccionadas en relojes y gafas. Confirmamos stock antes de cobrar y entregamos en 1 a 2 días hábiles en Bogotá con caja incluida y domicilio $0.`;
+  if (saleDesc) saleDesc.textContent = `Solo ${saleCount} piezas seleccionadas en relojes y gafas; cuando se agota la última unidad, sale de la selección. Validamos disponibilidad real por WhatsApp y entregamos en Bogotá en 1 a 2 días hábiles con caja incluida y domicilio $0.`;
+  const saleCtaLbl = document.getElementById('sale-section-cta-label');
+  if (saleCtaLbl) saleCtaLbl.textContent = `Ver los ${saleCount} en catálogo →`;
+  const saleSection = document.getElementById('seccion-sale');
+  if (saleSection) saleSection.hidden = (saleCount === 0);
   const mobileSaleChip = document.getElementById('mobile-sale-chip');
   if (mobileSaleChip) mobileSaleChip.textContent = `SALE (${saleCount})`;
   const mobileTodosChip = document.getElementById('mobile-todos-chip');
@@ -6989,7 +7260,7 @@ function reloadCatalogOverrides() {
   const fresh = buildEffectiveCatalogRows().map(buildProduct);
   CATALOG.splice(0, CATALOG.length, ...fresh);
   syncDynamicSaleCounts();
-  if (typeof renderSaleCarousel === 'function') renderSaleCarousel();
+  if (typeof renderSaleSection === 'function') renderSaleSection();
   if (typeof renderAll === 'function') renderAll();
   if (typeof renderCart === 'function') renderCart();
 }
@@ -7010,6 +7281,7 @@ const quickCatalogState = {
   style: 'Todos',
   strap: 'Todos',
   detail: 'Todos',
+  setType: 'Todos',
   saleOnly: false,
   q: '',
   max: 6
@@ -7047,6 +7319,7 @@ function clearQuickCatalogExtraFilter(key) {
     quickCatalogState.style = 'Todos';
     quickCatalogState.strap = 'Todos';
     quickCatalogState.detail = 'Todos';
+    quickCatalogState.setType = 'Todos';
     quickCatalogState.saleOnly = false;
     quickCatalogState.q = '';
   } else if (key === 'brand') quickCatalogState.brand = 'Todas';
@@ -7068,6 +7341,7 @@ function getQuickCatalogMatches() {
       if (quickCatalogState.gen === 'Hombre' && !(p.gender === 'Hombre' || p.gender === 'Unisex')) return false;
       else if (quickCatalogState.gen === 'Mujer' && !(p.gender === 'Mujer' || p.gender === 'Unisex')) return false;
       else if (quickCatalogState.gen === 'Unisex' && p.gender !== 'Unisex') return false;
+      else if (quickCatalogState.gen === 'Pareja' && p.gender !== 'Pareja') return false;
     }
     if (quickCatalogState.price === 'Hasta $65.000' && p.price > 65000) return false;
     if (quickCatalogState.price === '$65.000 – $105.000' && (p.price < 65000 || p.price > 105000)) return false;
@@ -7084,6 +7358,7 @@ function getQuickCatalogMatches() {
     if (quickCatalogState.style !== 'Todos' && p.style !== quickCatalogState.style) return false;
     if (quickCatalogState.strap !== 'Todos' && p.strap !== quickCatalogState.strap) return false;
     if (quickCatalogState.detail !== 'Todos' && p.detail !== quickCatalogState.detail) return false;
+    if (quickCatalogState.setType && quickCatalogState.setType !== 'Todos' && !matchesSetFilter(p, quickCatalogState.setType)) return false;
     if (quickCatalogState.saleOnly && !p.isSale) return false;
     return true;
   }).sort((a, b) => {
@@ -7130,11 +7405,22 @@ function renderQuickCatalog() {
     btn.classList.toggle('text-on-surface', !active);
     btn.classList.toggle('border-outline-variant', !active);
   });
+  document.querySelectorAll('.qc-set-btn').forEach(btn => {
+    const active = btn.dataset.qcSet === (quickCatalogState.setType || 'Todos');
+    btn.classList.toggle('bg-primary', active);
+    btn.classList.toggle('text-on-primary', active);
+    btn.classList.toggle('border-primary', active);
+    btn.classList.toggle('bg-surface-container-low', !active);
+    btn.classList.toggle('text-on-surface', !active);
+    btn.classList.toggle('border-outline-variant', !active);
+  });
 
   const extraChipsEl = document.getElementById('qc-extra-chips');
   if (extraChipsEl) {
     const extra = [];
     if (quickCatalogState.brand !== 'Todas') extra.push({ k: 'brand', l: `Marca: ${quickCatalogState.brand}` });
+    if (quickCatalogState.line !== 'Todos') extra.push({ k: 'line', l: `Línea: ${quickCatalogState.line}` });
+    if (quickCatalogState.setType && quickCatalogState.setType !== 'Todos') extra.push({ k: 'setType', l: `Set: ${quickCatalogState.setType}` });
     if (quickCatalogState.color !== 'Todos') extra.push({ k: 'color', l: `Color: ${quickCatalogState.color}` });
     if (quickCatalogState.style !== 'Todos') extra.push({ k: 'style', l: `Estilo: ${quickCatalogState.style}` });
     if (quickCatalogState.strap !== 'Todos') extra.push({ k: 'strap', l: `Pulso: ${quickCatalogState.strap}` });
@@ -7214,7 +7500,7 @@ function orderQuickCatalogItemWhatsApp(id) {
     'Hola VÉRTICE, vi esta pieza en el *Catálogo Rápido* y quiero confirmar disponibilidad:',
     `• *${p.name}* (REF. ${p.ref})`,
     `• Precio: *${formatCOP(p.price)}* · Envío $0 en Bogotá (1–2 días hábiles)`,
-    '• Modalidad de pago: 100% al confirmar disponibilidad (o 50% al confirmar y 50% en la entrega; sin cancelar el 100% no se entrega).'
+    '• Modalidad de pago: 100% al confirmar disponibilidad (o 50% al reservar y 50% al recibir, completando el 100% en la entrega).'
   ].join('\n');
   window.open(`https://wa.me/573167829495?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 }
