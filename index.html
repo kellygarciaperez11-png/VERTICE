@@ -3391,12 +3391,26 @@ function openQuickView(id) {
   if (viewersEl) viewersEl.textContent = String(md.viewers);
   if (ordersEl) ordersEl.textContent = String(md.orders);
 
-  // Colores disponibles exclusivamente en esta referencia (nunca mezclando otras referencias)
+  // Colores disponibles de este modelo (agrupados por modelo, formato Swarovski Crystal)
+  const qvModelKey = getModelGroupKey(p);
+  const qvSiblings = CATALOG.filter(item => getModelGroupKey(item) === qvModelKey);
   const qvColorVars = getCardColorVariants(p);
   const qvColorsLabel = document.getElementById('qv-colors-label');
   const qvColorsEl = document.getElementById('qv-colors');
-  if (qvColorVars.length && qvColorVars[0].isSelectable) {
-    if (qvColorsLabel) qvColorsLabel.textContent = `Colores disponibles en esta referencia (${qvColorVars.length})`;
+  if (qvSiblings.length > 1) {
+    if (qvColorsLabel) qvColorsLabel.textContent = `Colores disponibles de este modelo (${qvSiblings.length})`;
+    qvColorsEl.innerHTML = qvSiblings.map(s => {
+      const active = s.id === p.id;
+      const colorLabel = s.colorRaw || s.color || s.name;
+      return `
+        <button type="button" onclick="openQuickView(${s.id})" class="inline-flex items-center gap-2 p-1.5 pr-3 rounded-md border text-left transition-colors ${active ? 'bg-primary text-on-primary border-primary shadow-sm' : 'bg-surface-container-low text-on-surface border-outline-variant hover:border-primary'}">
+          <img src="${(s.images && s.images[0]) || ''}" alt="${colorLabel}" class="w-7 h-7 rounded-sm object-cover shrink-0 bg-surface-container-lowest border border-outline-variant/50">
+          <span class="font-label text-label-sm leading-tight">${colorLabel}</span>
+        </button>
+      `;
+    }).join('');
+  } else if (qvColorVars.length && qvColorVars[0].isSelectable) {
+    if (qvColorsLabel) qvColorsLabel.textContent = `Colores disponibles de este modelo (${qvColorVars.length})`;
     qvColorsEl.innerHTML = qvColorVars.map((cv, ci) => `
       <button type="button" data-qv-var="${ci}" onclick="setQuickViewImg('${cv.img}', 'scale-100 origin-center', null); document.querySelectorAll('#qv-colors button').forEach((b, bi) => { const act = bi === ${ci}; b.classList.toggle('bg-primary', act); b.classList.toggle('text-on-primary', act); b.classList.toggle('border-primary', act); b.classList.toggle('shadow-sm', act); b.classList.toggle('bg-surface-container-low', !act); b.classList.toggle('text-on-surface', !act); b.classList.toggle('border-outline-variant', !act); });" class="inline-flex items-center gap-2 p-1.5 pr-3 rounded-md border text-left transition-colors ${ci === 0 ? 'bg-primary text-on-primary border-primary shadow-sm' : 'bg-surface-container-low text-on-surface border-outline-variant hover:border-primary'}">
         <img src="${cv.img}" alt="${cv.colorName}" class="w-7 h-7 rounded-sm object-cover shrink-0 bg-surface-container-lowest border border-outline-variant/50">
@@ -3404,18 +3418,12 @@ function openQuickView(id) {
       </button>
     `).join('');
   } else {
-    if (qvColorsLabel) {
-      qvColorsLabel.textContent = qvColorVars.length > 1
-        ? `Tonos disponibles en esta referencia (${qvColorVars.length})`
-        : 'Color disponible de esta referencia';
-    }
+    if (qvColorsLabel) qvColorsLabel.textContent = 'Color disponible de este modelo';
+    const singleColorLabel = p.colorRaw || p.color || (qvColorVars[0] && qvColorVars[0].colorName) || 'Único';
     qvColorsEl.innerHTML = `
       <div class="inline-flex items-center gap-2 p-1.5 pr-3 rounded-md border bg-primary text-on-primary border-primary shadow-sm">
-        <img src="${(p.images && p.images[0]) || ''}" alt="${p.name}" class="w-7 h-7 rounded-sm object-cover shrink-0 bg-surface-container-lowest border border-outline-variant/50">
-        <div class="flex items-center gap-1.5">
-          ${qvColorVars.map(cv => `<span class="w-3 h-3 rounded-full border border-white/60 inline-block" style="background:${cv.swatch}"></span>`).join('')}
-          <span class="font-label text-label-sm leading-tight">${p.colorRaw || p.color || (qvColorVars[0] && qvColorVars[0].colorName) || 'Único'}</span>
-        </div>
+        <img src="${(p.images && p.images[0]) || ''}" alt="${singleColorLabel}" class="w-7 h-7 rounded-sm object-cover shrink-0 bg-surface-container-lowest border border-outline-variant/50">
+        <span class="font-label text-label-sm leading-tight">${singleColorLabel}</span>
       </div>
     `;
   }
